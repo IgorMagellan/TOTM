@@ -359,7 +359,7 @@ Transparency for HEX colors (100% - непрозрачный)
 		</rule>
 	</rule>
 
-	<rule cat="tms_terrain" e="way" k="natural|landuse" v="grass|grassland" zoom-min="13">
+	<rule cat="tms_terrain" e="way" k="natural|landuse" v="grass|grassland" zoom-min="12">
 		<area fill="#90E6FFDB" />
 		<!-- #26E5FF99 больше желтого  #4DFFFFFF белый #BBE6FFDB больше зеленого-->		<!-- symbol-width="32" #0D99FF99" была в версии 1.1 -->
 		<area src="patterns/meadow-m-2.svg" symbol-width="16" />
@@ -567,7 +567,7 @@ Transparency for HEX colors (100% - непрозрачный)
 		</rule>
 		<rule cat="tms_terrain" e="way" k="natural|landuse"
 			v="meadow|grassland|heath|marsh|wetland|scrub|vineyard|field" zoom-min="14">
-			<caption k="name" font-style="bold_italic" font-family="serif" font-size="10"
+			<caption k="name" font-style="bold_italic" font-family="sans_serif" font-size="10"
 				fill="#196600" stroke="#FFFFFF" stroke-width="2.0" text-wrap-width="140" />
 		</rule>
 		<rule cat="tms_terrain" e="way" k="landuse|leisure"
@@ -1243,7 +1243,7 @@ Transparency for HEX colors (100% - непрозрачный)
 
 	<!-- Начало болот (исходное) -->
 	<!-- 	БОЛОТА  -->
-	<rule cat="tms_terrain" e="way" k="natural" v="wetland|marsh" zoom-min="12">
+<!-- 	<rule cat="tms_terrain" e="way" k="natural" v="wetland|marsh" zoom-min="12">
 		<area fill="#0D304eff" />
 		<rule e="way" k="*" v="*" zoom-max="13">
 			<area src="patterns/p_wetland_blue2.svg" symbol-width="25" />
@@ -1257,14 +1257,86 @@ Transparency for HEX colors (100% - непрозрачный)
 		<rule e="way" k="*" v="*" zoom-min="16">
 			<area src="patterns/p_wetland_blue2.svg" symbol-width="60" />
 		</rule>
-	</rule>
+	</rule> -->
 	<!-- 	КОНЕЦ БОЛОТ -->
 	<!-- Конец болот (исходное) -->
 
-	<!-- Начало болот экспериментальное -->
+	<!-- Начало болот экспериментальное 1-->
+	<rule cat="tms_terrain" e="way" k="natural" v="wetland" zoom-min="10">
+
+		<rule e="way" k="wetland" v="~|no|false" zoom-min="10">
+			<area fill="#0d5568e0" />  		
+			<rule e="way" k="*" v="*" zoom-min="12" zoom-max="13"><area src="patterns/p_wetland_blue2.svg" symbol-width="20" /></rule>			
+			<rule e="way" k="*" v="*" zoom-min="14" zoom-max="14"><area src="patterns/p_wetland_blue2.svg" symbol-width="25" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="15" zoom-max="15"><area src="patterns/p_wetland_blue2.svg" symbol-width="36" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="16" zoom-max="16"><area src="patterns/p_wetland_blue2.svg" symbol-width="44" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="17" 			 ><area src="patterns/p_wetland_blue2.svg" symbol-width="60" /></rule>
+		</rule>
+   		<!-- !! Конец простых ветландов OAM, начало подробных для lomaps -->
+<!-- 		_____________________________________________________________________ -->
+		<rule e="way" k="wetland" v="swamp" zoom-min="12">   
+			<area fill="#4D72b64b" />   		
+			<rule e="way" k="*" v="*" zoom-min="12" zoom-max="13"><area src="patterns/p_wetland_blue2.svg" symbol-width="26" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="14" zoom-max="14"><area src="patterns/p_wetland_blue2.svg" symbol-width="34" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="15" zoom-max="15"><area src="patterns/p_wetland_blue2.svg" symbol-width="42" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="16" zoom-max="16"><area src="patterns/p_wetland_blue2.svg" symbol-width="50" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="17" >			  <area src="patterns/p_wetland_blue2.svg" symbol-width="60" /></rule>			
+		</rule>
+
+				<!--  Торфяник - верховое болото  OTM -->
+ 		<rule e="way" k="wetland" v="bog" zoom-min="12">
+			<area fill="#33d9cf57" />
+			<rule e="way" k="*" v="*" zoom-min="12" zoom-max="13"><area src="patterns/p_wetland_blue2.svg" symbol-width="26"/></rule>
+			<rule e="way" k="*" v="*" zoom-min="14" zoom-max="14"><area src="patterns/p_wetland_blue2.svg" symbol-width="34" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="15" zoom-max="15"><area src="patterns/p_wetland_blue2.svg" symbol-width="42" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="16" zoom-max="16"><area src="patterns/p_wetland_blue2.svg" symbol-width="50" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="17" >			  <area src="patterns/p_wetland_blue2.svg" symbol-width="60" /></rule>					
+		</rule>
+
+				<!-- Заболоченный луг  -->
+		<rule e="way" k="wetland" v="wet_meadow" zoom-min="12">   
+			<rule e="way" k="*" v="*" zoom-min="12" zoom-max="13"><area src="patterns/p_wet_meadow4.svg" symbol-width="28"/></rule>
+			<rule e="way" k="*" v="*" zoom-min="14" zoom-max="14"><area src="patterns/p_wet_meadow4.svg" symbol-width="30" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="15" zoom-max="15"><area src="patterns/p_wet_meadow4.svg" symbol-width="34" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="16" zoom-max="16"><area src="patterns/p_wet_meadow4.svg" symbol-width="36" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="17" >			  <area src="patterns/p_wet_meadow4.svg" symbol-width="38" /></rule>			
+		</rule>
+
+		<!-- Низинное болото Fen,  почти заболоченный луг, он влажнее с растениями  -->
+		<rule e="way" k="wetland" v="fen" zoom-min="12">   
+			<!-- <area fill="#1A309bff" /> -->
+			<rule e="way" k="*" v="*" zoom-min="12" zoom-max="13"><area src="patterns/p_wetland_fen.svg" symbol-width="30"/></rule>
+			<rule e="way" k="*" v="*" zoom-min="14" zoom-max="14"><area src="patterns/p_wetland_fen.svg" symbol-width="35" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="15" zoom-max="15"><area src="patterns/p_wetland_fen.svg" symbol-width="40" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="16" zoom-max="16"><area src="patterns/p_wetland_fen.svg" symbol-width="46" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="17" >			  <area src="patterns/p_wetland_fen.svg" symbol-width="52" /></rule>			
+		</rule>
+
+		<!-- рядом с водоемом -->
+		<rule e="way" k="wetland" v="marsh" zoom-min="12">   
+			<area fill="#4D309bff" />
+			<rule e="way" k="*" v="*" zoom-min="12" zoom-max="13"><area src="patterns/p_wetland_marsh.svg" symbol-width="38"/></rule>
+			<rule e="way" k="*" v="*" zoom-min="14" zoom-max="14"><area src="patterns/p_wetland_marsh.svg" symbol-width="48" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="15" zoom-max="15"><area src="patterns/p_wetland_marsh.svg" symbol-width="66" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="16" zoom-max="16"><area src="patterns/p_wetland_marsh.svg" symbol-width="74" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="17" >			  <area src="patterns/p_wetland_marsh.svg" symbol-width="82" /></rule>			
+		</rule>
+		
+		
+
+
+
+
+
+	</rule>		<!-- cat="tms_terrain" e="way" k="natural" v="wetland" zoom-min="10" -->
+
+	<!--  только для OAM -->
+	<rule cat="tms_terrain" e="way" k="natural" v="marsh" zoom-min="10">
+
+	</rule>
 
 	<!-- mud -Только lomaps -->
-	<rule e="way" k="natural|wetland" v="mud" closed="yes">
+	<rule cat="tms_terrain" e="way" k="natural|wetland" v="mud" closed="yes">
 		<rule e="way" k="*" v="*" zoom-max="13">
 			<area fill="#ffa58774" />
 		</rule>
@@ -1284,7 +1356,7 @@ Transparency for HEX colors (100% - непрозрачный)
 			</rule>
 		</rule>
 	</rule>
-	<!-- Конец болот экспериментальное -->
+	<!-- Конец болот экспериментальное 1 -->
 
 
 	<!-- waterway structures -->

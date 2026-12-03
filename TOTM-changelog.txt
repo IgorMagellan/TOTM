@@ -503,3 +503,8 @@ amenity=watering_place
 ❗Добавил отображение natural|wetland=mud заливкой для только ☝ LoMapsV4+. В ОАМ эти теги трансформируются tag-tranform в простой natural=wetland.
 27/11/2026 
 Добавил другую заливку на христианские и мусульманские кладбища
+01/12/2026
+sans_serif вместо serif на природных площадях meadow|grassland|heath|marsh|wetland|scrub|vineyard|field
+02-03/12/2026 Для LoMaps4+☝ разработаны новые правила и заливки для типов болот: swamp, bog, wet_meadow, fen, marsh
+для grass|grassland" 🠕 zoom-min="12"
+
