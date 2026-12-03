@@ -566,7 +566,7 @@ Transparency for HEX colors (100% - непрозрачный)
 				fill="#444444" stroke="#FFFFFF" stroke-width="2.0" text-wrap-width="140" />
 		</rule>
 		<rule cat="tms_terrain" e="way" k="natural|landuse"
-			v="meadow|grassland|heath|marsh|wetland|scrub|vineyard|field" zoom-min="14">
+			v="meadow|grassland|heath|marsh|wetland|scrub|vineyard|field" zoom-min="13">
 			<caption k="name" font-style="bold_italic" font-family="sans_serif" font-size="10"
 				fill="#196600" stroke="#FFFFFF" stroke-width="2.0" text-wrap-width="140" />
 		</rule>
@@ -1322,7 +1322,15 @@ Transparency for HEX colors (100% - непрозрачный)
 			<rule e="way" k="*" v="*" zoom-min="17" >			  <area src="patterns/p_wetland_marsh.svg" symbol-width="82" /></rule>			
 		</rule>
 		
-		
+		<!-- камыш, тростник, густые заросли высокорослых трав, плавни  -->
+		<rule e="way" k="wetland" v="reedbed" zoom-min="12">   
+			<area fill="#263088da" />      <!--   4D73b64b-->
+			<rule e="way" k="*" v="*" zoom-min="12" zoom-max="13"><area src="patterns/reedbed.png" symbol-width="65"/></rule>
+			<rule e="way" k="*" v="*" zoom-min="14" zoom-max="14"><area src="patterns/reedbed.png" symbol-width="70" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="15" zoom-max="15"><area src="patterns/reedbed.png" symbol-width="75" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="16" zoom-max="16"><area src="patterns/reedbed.png" symbol-width="80" /></rule>
+			<rule e="way" k="*" v="*" zoom-min="17" >			  <area src="patterns/reedbed.png" symbol-width="85" /></rule>			
+		</rule>		
 
 
 
@@ -1330,10 +1338,6 @@ Transparency for HEX colors (100% - непрозрачный)
 
 	</rule>		<!-- cat="tms_terrain" e="way" k="natural" v="wetland" zoom-min="10" -->
 
-	<!--  только для OAM -->
-	<rule cat="tms_terrain" e="way" k="natural" v="marsh" zoom-min="10">
-
-	</rule>
 
 	<!-- mud -Только lomaps -->
 	<rule cat="tms_terrain" e="way" k="natural|wetland" v="mud" closed="yes">
