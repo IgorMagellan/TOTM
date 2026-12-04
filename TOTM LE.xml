@@ -859,7 +859,7 @@ Transparency for HEX colors (100% - непрозрачный)
 		</rule>
 		<rule e="way" k="wetland" v="tidalflat">
 			<area fill="#0D304eff" />
-			<area src="file:/patterns/tidalflat.png" />
+			<area src="file:/patterns/tidalflat.svg" />
 		</rule>
 		<rule e="way" k="wetland" v="marsh">
 			<rule e="any" k="*" v="*" zoom-min="13" zoom-max="14">

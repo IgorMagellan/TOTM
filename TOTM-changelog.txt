@@ -506,5 +506,6 @@ amenity=watering_place
 01/12/2026
 sans_serif вместо serif на природных площадях meadow|grassland|heath|marsh|wetland|scrub|vineyard|field
 02-03/12/2026 Для LoMaps4+☝ разработаны новые правила и заливки для типов болот: swamp, bog, wet_meadow, fen, marsh
-names для grass|grassland" 🠕 zl=12; болота на zl=13
+names для grass|grassland" 🠕 zl=12; names болот на zl=13
 Reedbed добавлен со светлоголубой подкраской - чтобы не путать - это все-таки затопленная земля
+04/12/2026 Для LoMaps4+☝ разработаны новые правила и заливки для типов болот: tidalflat, saltmarsh
