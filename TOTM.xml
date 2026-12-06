@@ -45,13 +45,6 @@ Transparency for HEX colors (100% - непрозрачный)
 			<name lang="ru" value="Местность" />
 			<cat id="tms_terrain" />
 		</layer>
-
-		<layer id="tms_terrain_ext" enabled="true">
-			<name lang="en" value="╚  Expanded woods, wetlands." />
-			<name lang="ru" value="╚  Расширенные лес, болота" />
-			<cat id="tms_terrain_ext" />
-		</layer>
-
 		<layer id="tms_up-hw" enabled="true">
 			<name lang="en" value="Names of streets, roads, paths" />
 			<name lang="ru" value="Имена улиц, дорог, троп" />
@@ -183,8 +176,8 @@ Transparency for HEX colors (100% - непрозрачный)
 			<cat id="tms_surface_text" />
 		</layer>
 		<layer id="tms_surface" enabled="false">
-			<name lang="en" value="‼ ᴓ Surface experiment For Route Planner only" />
-			<name lang="ru" value="‼ Surface experiment (только для Планировщика маршрутов)" />
+			<name lang="en" value="⚠️ Surface experiment For Route Planner only" />
+			<name lang="ru" value="⚠️ Поверхности (surface) для Планировщика маршрутов" />
 			<cat id="tms_surface" />
 		</layer>
 		<!-- Base -->
@@ -194,7 +187,6 @@ Transparency for HEX colors (100% - непрозрачный)
 			<cat id="tms_tracks" />
 			<cat id="tms_hk" />
 			<overlay id="tms_terrain" />
-			<overlay id="tms_terrain_ext" />
 			<overlay id="tms_contours" />
 			<overlay id="tms_oopt" />
 			<overlay id="tms_tmilitary" />
@@ -477,9 +469,13 @@ Transparency for HEX colors (100% - непрозрачный)
 		</rule>
 	</rule>
 
-	<rule cat="tms_terrain" e="way" k="natural" v="rock|stone|bare_rock|bedrock" zoom-min="12">
+	<rule cat="tms_terrain" e="way" k="natural" v="rock|stone|bare_rock|bedrock" zoom-min="12" closed="yes">
 		<area src="patterns/bare_rock-128.png" symbol-width="128" />
-	</rule>	<!-- symbol-width="48"  -->
+		<caption cat="tms_landnames" k="name" font-style="bold_italic" font-family="sans_serif" font-size="11" fill="#383838" stroke="#ffffff" stroke-width="2" text-wrap-width="110"/>
+
+<!-- 		<pathText cat="tms_landnames" k="name" font-style="bold_italic" font-family="sans_serif"
+				font-size="10" fill="#494949" stroke="#FFFFFF" stroke-width="2.5" dy="-1.2" />	 -->	
+	</rule>	<!-- symbol-width="48"   -->
 
 	<rule cat="tms_terrain" e="way" k="natural" v="fell" zoom-min="13">
 		<area src="patterns/p_fell.svg" symbol-width="25" />
@@ -1095,7 +1091,7 @@ Transparency for HEX colors (100% - непрозрачный)
 				<line stroke="#1d4dff" stroke-width="0.8" />
 				<line stroke="#a3dde8" stroke-width="0.6" />
 			</rule>
-			<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes">
+			<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes|yes">
 				<line stroke="#1d4dff" scale="all" stroke-width="0.8" stroke-dasharray="1,1.1"
 					stroke-linecap="butt" />
 				<line stroke="#a3dde8" stroke-width="0.6" />
@@ -1107,7 +1103,7 @@ Transparency for HEX colors (100% - непрозрачный)
 				<line stroke="#1d4dff" stroke-width="1.3" />
 				<line stroke="#a3dde8" stroke-width="1.0" />
 			</rule>
-			<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes">				<!-- НЕ РАБОТАЕТ -
+			<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes|yes">				<!-- НЕ РАБОТАЕТ -
 				проверять канал в Тольятти -->
 				<line stroke="#1d4dff" scale="all" stroke-width="1.3" stroke-dasharray="2,2.5" />
 				<line stroke="#a3dde8" stroke-width="1.0" />
@@ -1121,7 +1117,7 @@ Transparency for HEX colors (100% - непрозрачный)
 				<rule e="way" k="intermittent|seasonal" v="~">
 					<line stroke="#1d4dff" stroke-width="0.7" />
 				</rule>
-				<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes">					<!-- #5887ff -->
+				<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes|yes">					<!-- #5887ff -->
 					<line stroke="#1d4dff" scale="all" stroke-width="0.7" stroke-dasharray="2.4,1.9"
 						stroke-linecap="butt" />
 					<!-- stroke-dasharray="6,9"-->
@@ -1131,7 +1127,7 @@ Transparency for HEX colors (100% - непрозрачный)
 				<rule e="way" k="intermittent|seasonal" v="~">
 					<line stroke="#1d4dff" stroke-width="0.5" />
 				</rule>
-				<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes">
+				<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes|yes">
 					<line stroke="#1d4dff" scale="all" stroke-width="0.5" stroke-dasharray="2.5,1.8"
 						stroke-linecap="butt" />
 				</rule>
@@ -1140,7 +1136,7 @@ Transparency for HEX colors (100% - непрозрачный)
 				<rule e="way" k="intermittent|seasonal" v="~">
 					<line stroke="#1d4dff" stroke-width="0.3" />
 				</rule>
-				<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes">
+				<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes|yes">
 					<line stroke="#1d4dff" scale="all" stroke-width="0.3" stroke-dasharray="2.6,1.7"
 						stroke-linecap="butt" />
 				</rule>
@@ -1160,7 +1156,7 @@ Transparency for HEX colors (100% - непрозрачный)
 			<rule e="way" k="intermittent|seasonal" v="~" zoom-max="15">				<!-- до z15 - одна линия -->
 				<line stroke="#1d4dff" stroke-width="1.0" />
 			</rule>
-			<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes" zoom-max="15">
+			<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes|yes" zoom-max="15">
 				<line stroke="#1d4dff" scale="all" stroke-width="1.0" stroke-dasharray="2.5,2"
 					stroke-linecap="butt" />
 			</rule>
@@ -1169,7 +1165,7 @@ Transparency for HEX colors (100% - непрозрачный)
 				<!-- stroke-width="1.6" 1d4dff -->
 				<line stroke="#a3dde8" stroke-width="1.2" />
 			</rule>
-			<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes" zoom-min="16">
+			<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes|yes" zoom-min="16">
 				<line stroke="#1d4dff" scale="all" stroke-width="1.3" stroke-dasharray="3,0.7"
 					stroke-linecap="butt" />
 				<line stroke="#a3dde8" scale="all" stroke-width="1.2" stroke-dasharray="3,0.7"
@@ -1222,7 +1218,7 @@ Transparency for HEX colors (100% - непрозрачный)
 		</rule>
 
 		<!-- TODO: Разобраться здесь -->
-		<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes">
+		<rule e="way" k="intermittent|seasonal" v="wwi_yes|seas_yes|yes">
 			<!--  			<rule e="way" k="waterway" v="drain">
 				<line stroke="#66FFFFFF" stroke-width="0.5" stroke-dasharray="2,8" stroke-linecap="butt" />
 			</rule>
@@ -2059,34 +2055,34 @@ Transparency for HEX colors (100% - непрозрачный)
 				<rule cat="tms_hk" e="way" k="surface" v="asphalt|smooth_paved">
 					<rule e="way" k="highway" v="track|path|footpath|footway">
 						<line stroke="#00d900" stroke-width="1.6" stroke-linecap="butt" />
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="1.6"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="1.6"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway"
 						v="byway|road|pedestrian|unclassified|residential|living_street|service|construction">
 						<line stroke="#00d900" stroke-width="2.0" stroke-linecap="butt" />
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="2.0"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="2.0"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="cycleway|bridleway">
 						<line stroke="#00d900" stroke-width="2.4" stroke-linecap="butt" />
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="2.4"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="2.4"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway"
 						v="secondary|tertiary|secondary_link|primary_link|trunk_link|motorway_link">
 						<line stroke="#00d900" stroke-width="3.6" stroke-linecap="butt" />
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="3.6"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="3.6"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="primary">
 						<line stroke="#00d900" stroke-width="4.08" stroke-linecap="butt" />
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="4.08"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="4.08"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="trunk|motorway">
 						<line stroke="#00d900" stroke-width="4.50" stroke-linecap="butt" />
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="4.50"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="4.50"
 							stroke-linecap="butt" />
 					</rule>
 				</rule>
@@ -2094,34 +2090,34 @@ Transparency for HEX colors (100% - непрозрачный)
 				<rule cat="tms_hk" e="way" k="surface" v="gravel|compacted">
 					<rule e="way" k="highway" v="track|path|footpath|footway">
 						<line stroke="#888888" stroke-width="1.6" stroke-linecap="butt" />
-						<line src="file:exps/sur_gravel.png" symbol-height="20" stroke-width="1.6"
+						<line src="file:patterns/surf_gravel.png" symbol-height="20" stroke-width="1.6"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway"
 						v="byway|road|pedestrian|unclassified|residential|living_street|service|construction">
 						<line stroke="#888888" stroke-width="2.0" stroke-linecap="butt" />
-						<line src="file:exps/sur_gravel.png" symbol-height="20" stroke-width="2.0"
+						<line src="file:patterns/surf_gravel.png" symbol-height="20" stroke-width="2.0"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="cycleway|bridleway">
 						<line stroke="#888888" stroke-width="2.4" stroke-linecap="butt" />
-						<line src="file:exps/sur_gravel.png" symbol-height="20" stroke-width="2.4"
+						<line src="file:patterns/surf_gravel.png" symbol-height="20" stroke-width="2.4"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway"
 						v="secondary|tertiary|secondary_link|primary_link|trunk_link|motorway_link">
 						<line stroke="#888888" stroke-width="3.6" stroke-linecap="butt" />
-						<line src="file:exps/sur_gravel.png" symbol-height="20" stroke-width="3.6"
+						<line src="file:patterns/surf_gravel.png" symbol-height="20" stroke-width="3.6"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="primary">
 						<line stroke="#888888" stroke-width="4.08" stroke-linecap="butt" />
-						<line src="file:exps/sur_gravel.png" symbol-height="20" stroke-width="4.08"
+						<line src="file:patterns/surf_gravel.png" symbol-height="20" stroke-width="4.08"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="trunk|motorway">
 						<line stroke="#888888" stroke-width="4.50" stroke-linecap="butt" />
-						<line src="file:exps/sur_gravel.png" symbol-height="20" stroke-width="4.50"
+						<line src="file:patterns/surf_gravel.png" symbol-height="20" stroke-width="4.50"
 							stroke-linecap="butt" />
 					</rule>
 				</rule>
@@ -2129,34 +2125,34 @@ Transparency for HEX colors (100% - непрозрачный)
 				<rule cat="tms_hk" e="way" k="surface" v="raw">
 					<rule e="way" k="highway" v="track|path|footpath|footway">
 						<line stroke="#ff9326" stroke-width="1.6" stroke-linecap="butt" />
-						<line src="file:exps/sur_ground.png" symbol-height="20" stroke-width="1.6"
+						<line src="file:patterns/surf_ground.png" symbol-height="20" stroke-width="1.6"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway"
 						v="byway|road|pedestrian|unclassified|residential|living_street|service|construction">
 						<line stroke="#ff9326" stroke-width="2.0" stroke-linecap="butt" />
-						<line src="file:exps/sur_ground.png" symbol-height="20" stroke-width="2.0"
+						<line src="file:patterns/surf_ground.png" symbol-height="20" stroke-width="2.0"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="cycleway|bridleway">
 						<line stroke="#ff9326" stroke-width="2.4" stroke-linecap="butt" />
-						<line src="file:exps/sur_ground.png" symbol-height="20" stroke-width="2.4"
+						<line src="file:patterns/surf_ground.png" symbol-height="20" stroke-width="2.4"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway"
 						v="secondary|tertiary|secondary_link|primary_link|trunk_link|motorway_link">
 						<line stroke="#ff9326" stroke-width="3.6" stroke-linecap="butt" />
-						<line src="file:exps/sur_ground.png" symbol-height="20" stroke-width="3.6"
+						<line src="file:patterns/surf_ground.png" symbol-height="20" stroke-width="3.6"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="primary">
 						<line stroke="#ff9326" stroke-width="4.08" stroke-linecap="butt" />
-						<line src="file:exps/sur_ground.png" symbol-height="20" stroke-width="4.08"
+						<line src="file:patterns/surf_ground.png" symbol-height="20" stroke-width="4.08"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="trunk|motorway">
 						<line stroke="#ff9326" stroke-width="4.50" stroke-linecap="butt" />
-						<line src="file:exps/sur_ground.png" symbol-height="20" stroke-width="4.50"
+						<line src="file:patterns/surf_ground.png" symbol-height="20" stroke-width="4.50"
 							stroke-linecap="butt" />
 					</rule>
 				</rule>
@@ -2164,63 +2160,63 @@ Transparency for HEX colors (100% - непрозрачный)
 				<rule cat="tms_hk" e="way" k="surface" v="rough_paved">
 					<rule e="way" k="highway" v="track|path|footpath|footway">
 						<line stroke="#bbbbbb" stroke-width="1.6" stroke-linecap="butt" />
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="1.6"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="1.6"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway"
 						v="byway|road|pedestrian|unclassified|residential|living_street|service|construction">
 						<line stroke="#bbbbbb" stroke-width="2.0" stroke-linecap="butt" />
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="2.0"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="2.0"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="cycleway|bridleway">
 						<line stroke="#bbbbbb" stroke-width="2.4" stroke-linecap="butt" />
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="2.4"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="2.4"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway"
 						v="secondary|tertiary|secondary_link|primary_link|trunk_link|motorway_link">
 						<line stroke="#bbbbbb" stroke-width="3.6" stroke-linecap="butt" />
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="3.6"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="3.6"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="primary">
 						<line stroke="#bbbbbb" stroke-width="4.08" stroke-linecap="butt" />
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="4.08"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="4.08"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="trunk|motorway">
 						<line stroke="#bbbbbb" stroke-width="4.50" stroke-linecap="butt" />
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="4.50"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="4.50"
 							stroke-linecap="butt" />
 					</rule>
 				</rule>
 
 				<rule cat="tms_hk" e="way" k="surface" v="paved">
 					<rule e="way" k="highway" v="track|path|footpath|footway">
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="1.6"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="1.6"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway"
 						v="byway|road|pedestrian|unclassified|residential|living_street|service|construction">
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="2.0"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="2.0"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="cycleway|bridleway">
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="2.4"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="2.4"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway"
 						v="secondary|tertiary|secondary_link|primary_link|trunk_link|motorway_link">
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="3.6"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="3.6"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="primary">
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="4.08"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="4.08"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="trunk|motorway">
-						<line src="file:exps/p_surf_gray.svg" symbol-height="8" stroke-width="4.50"
+						<line src="file:patterns/surf_gray.svg" symbol-height="8" stroke-width="4.50"
 							stroke-linecap="butt" />
 					</rule>
 				</rule>
@@ -2251,34 +2247,34 @@ Transparency for HEX colors (100% - непрозрачный)
 				<rule cat="tms_hk" e="way" k="surface" v="winter">
 					<rule e="way" k="highway" v="track|path|footpath|footway">
 						<line stroke="#bfffff" stroke-width="1.6" stroke-linecap="butt" />
-						<line src="file:exps/sur_winter.png" symbol-height="20" stroke-width="1.6"
+						<line src="file:patterns/surf_winter.png" symbol-height="20" stroke-width="1.6"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway"
 						v="byway|road|pedestrian|unclassified|residential|living_street|service|construction">
 						<line stroke="#bfffff" stroke-width="2.0" stroke-linecap="butt" />
-						<line src="file:exps/sur_winter.png" symbol-height="20" stroke-width="2.0"
+						<line src="file:patterns/surf_winter.png" symbol-height="20" stroke-width="2.0"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="cycleway|bridleway">
 						<line stroke="#bfffff" stroke-width="2.4" stroke-linecap="butt" />
-						<line src="file:exps/sur_winter.png" symbol-height="20" stroke-width="2.4"
+						<line src="file:patterns/surf_winter.png" symbol-height="20" stroke-width="2.4"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway"
 						v="secondary|tertiary|secondary_link|primary_link|trunk_link|motorway_link">
 						<line stroke="#bfffff" stroke-width="3.6" stroke-linecap="butt" />
-						<line src="file:exps/sur_winter.png" symbol-height="20" stroke-width="3.6"
+						<line src="file:patterns/surf_winter.png" symbol-height="20" stroke-width="3.6"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="primary">
 						<line stroke="#bfffff" stroke-width="4.08" stroke-linecap="butt" />
-						<line src="file:exps/sur_winter.png" symbol-height="20" stroke-width="4.08"
+						<line src="file:patterns/surf_winter.png" symbol-height="20" stroke-width="4.08"
 							stroke-linecap="butt" />
 					</rule>
 					<rule e="way" k="highway" v="trunk|motorway">
 						<line stroke="#bfffff" stroke-width="4.50" stroke-linecap="butt" />
-						<line src="file:exps/sur_winter.png" symbol-height="20" stroke-width="4.50"
+						<line src="file:patterns/surf_winter.png" symbol-height="20" stroke-width="4.50"
 							stroke-linecap="butt" />
 					</rule>
 				</rule>
@@ -3229,10 +3225,17 @@ Transparency for HEX colors (100% - непрозрачный)
 		<caption cat="tms_landnames" symbol-id="tms_adit" k="ele" position="below" font-style="bold"
 			font-size="9" fill="#000000" stroke="#FFFFFF" stroke-width="2" />
 	</rule>
-
-	<rule cat="tms_relief" e="node" k="natural" v="tree">
-		<symbol priority="10" id="tms_tree" display="always" cat="tms_terrain"
-			src="symbols/s_tree.svg" symbol-height="15" />
+	<rule cat="tms_relief" e="node" k="natural" v="tree">   
+		<rule e="node" k="leaf_cycle|leaf_type" v="deciduous|broadleaved">
+			<symbol cat="tms_terrain" priority="10" id="tms_tree" display="always" src="symbols/s_tree.svg" symbol-height="15" />					
+		</rule>	
+		<rule e="node" k="leaf_cycle|leaf_type" v="evergreen|needleleaved">   <!-- Хвойные -->
+			<symbol cat="tms_terrain" priority="10" id="tms_tree" display="always" src="symbols/s_tree_xv_1_oko.svg" symbol-height="18" />				
+		</rule>
+		<rule cat="tms_terrain" e="node" k="leaf_cycle|leaf_type" v="leafless|~">
+			<circle radius="0.8" scale-radius="true" fill="#02bb02"  />
+			<circle radius="0.3" scale-radius="true" fill="#3f3905"  />
+		</rule>	
 		<caption symbol-id="tms_tree" cat="tms_landnames" k="name" font-style="bold" font-size="9"
 			fill="#006600" stroke="#FFFFFF" stroke-width="2.0" />
 		<caption symbol-id="tms_tree" cat="tms_landnames" k="ele" position="below" font-style="bold"
