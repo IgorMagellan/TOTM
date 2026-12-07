@@ -289,13 +289,17 @@ Transparency for HEX colors (100% - непрозрачный)
 		<area fill="#806892ff" stroke="#6060FF" stroke-width="0.25" />
 	</rule>
 
-	<rule cat="tms_terrain" e="way" k="amenity" v="hospital">
-		<area fill="#F2D9D7" stroke="#DBBDBA" stroke-width="0.2" />
+	<rule cat="tms_terrain" e="way" k="amenity" v="hospital" closed="yes" >
+		<area fill="#F2D9D7" stroke="#ceadaa" stroke-width="0.2" /> <!--   d3f2d9d7 порозовее-->
 	</rule>
 
 	<rule cat="tms_terrain" e="way" k="landuse"
-		v="retail|commercial|industrial|brownfield|railway|garages|construction" zoom-min="13">
+		v="industrial|brownfield|railway|garages|construction" zoom-min="13">
 		<area fill="#BBC9DDDD" />
+	</rule>
+	
+	<rule cat="tms_terrain" e="way" k="landuse"	v="retail|commercial" zoom-min="13">
+		<area fill="#7cf9ddfa" />    <!-- 7cf1dcf1 -->
 	</rule>
 
 	<rule cat="tms_terrain" e="way" k="landuse|natural" v="field|farm|farmland" zoom-min="13">
@@ -569,8 +573,8 @@ Transparency for HEX colors (100% - непрозрачный)
 		<rule cat="tms_terrain" e="way" k="landuse|leisure"
 			v="allotments|industrial|village_green|recreation_ground|grass|park|garden|common|green|dog_park"
 			zoom-min="15">
-			<caption k="name" font-style="bold_italic" font-family="serif" font-size="10"
-				fill="#004D66" stroke="#FFFFFF" stroke-width="2.0" text-wrap-width="140" />
+			<caption k="name" font-style="bold_italic" font-family="sans_serif" font-size="12"
+				fill="#e3055e7c" stroke="#FFFFFF" stroke-width="2.0" text-wrap-width="120" />
 		</rule>
 	</rule>
 
@@ -1792,7 +1796,7 @@ Transparency for HEX colors (100% - непрозрачный)
 
 	<rule cat="tms_terrain" zoom-min="17" e="way" k="building" v="*">
 		<caption cat="tms_landnames" priority="0" k="name" font-style="bold" dy="-16" font-size="10"
-			fill="#333333" stroke="#FFFFFF" stroke-width="2" />
+			fill="#333333" stroke="#FFFFFF" stroke-width="2" text-wrap-width="120"/>
 	</rule>
 	<!-- aeroways -->
 	<rule cat="tms_terrain" e="way" k="aeroway" v="*">
@@ -3230,11 +3234,11 @@ Transparency for HEX colors (100% - непрозрачный)
 			<symbol cat="tms_terrain" priority="10" id="tms_tree" display="always" src="symbols/s_tree.svg" symbol-height="15" />					
 		</rule>	
 		<rule e="node" k="leaf_cycle|leaf_type" v="evergreen|needleleaved">   <!-- Хвойные -->
-			<symbol cat="tms_terrain" priority="10" id="tms_tree" display="always" src="symbols/s_tree_xv_1_oko.svg" symbol-height="18" />				
+			<symbol cat="tms_terrain" priority="10" id="tms_tree" display="always" src="symbols/s_tree_xv_1_oko.svg" symbol-width="14" />				
 		</rule>
 		<rule cat="tms_terrain" e="node" k="leaf_cycle|leaf_type" v="leafless|~">
-			<circle radius="0.8" scale-radius="true" fill="#02bb02"  />
-			<circle radius="0.3" scale-radius="true" fill="#3f3905"  />
+			<circle radius="0.6" scale-radius="true" fill="#02bb02"  />
+			<circle radius="0.2" scale-radius="true" fill="#3f3905"  />
 		</rule>	
 		<caption symbol-id="tms_tree" cat="tms_landnames" k="name" font-style="bold" font-size="9"
 			fill="#006600" stroke="#FFFFFF" stroke-width="2.0" />
@@ -3777,7 +3781,7 @@ Transparency for HEX colors (100% - непрозрачный)
 			src="symbols/s_public_bookcase.svg" symbol-width="17" />
 		<rule e="any" k="*" v="*">
 			<caption cat="tms_landnames" k="name" symbol-id="s_public_bookcase" position="above"
-				font-style="bold" font-size="10" fill="#552200" stroke="#FFFFFF" stroke-width="2" />
+				font-style="bold" font-size="10" fill="#552200" stroke="#FFFFFF" stroke-width="2" text-wrap-width="120" />
 		</rule>
 	</rule>
 
@@ -3944,7 +3948,7 @@ Transparency for HEX colors (100% - непрозрачный)
 			symbol-width="14" />
 		<caption priority="400" symbol-id="s_hospital" cat="tms_landnames" k="name" position="above"
 			display="always" font-style="bold" font-size="10" fill="#FF0000" stroke="#FFFFFF"
-			stroke-width="2" text-wrap-width="140" />
+			stroke-width="2" text-wrap-width="120" />
 	</rule>
 
 	<rule cat="tms_emergency" e="any" k="amenity" v="pharmacy">
@@ -4410,7 +4414,7 @@ Transparency for HEX colors (100% - непрозрачный)
 			<rule e="any" k="*" v="*" zoom-min="16">
 				<caption cat="tms_landnames" priority="240" k="name" symbol-id="s_public_bath"
 					position="above" font-style="bold" font-size="9" fill="#008c00"
-					stroke="#E5FFFFFF" stroke-width="2" />
+					stroke="#E5FFFFFF" stroke-width="2" text-wrap-width="120" />
 			</rule>
 		</rule>
 
@@ -4544,7 +4548,7 @@ Transparency for HEX colors (100% - непрозрачный)
 	</rule>
 
 	<!-- man_made -->
-	<rule cat="tms_man-made" e="any" k="tower" v="communication" zoom-min="13">
+	<rule cat="tms_man-made" e="any" k="tower:type|tower" v="communication" zoom-min="13">
 		<symbol priority="200" display="always" id="s_tower" src="symbols/s_mast_communication.svg"
 			symbol-width="22" />
 		<rule e="any" k="*" v="*" zoom-min="16">
@@ -4553,7 +4557,7 @@ Transparency for HEX colors (100% - непрозрачный)
 				stroke-width="2" />
 		</rule>
 	</rule>
-	<rule cat="tms_man-made" e="any" k="tower" v="observation|watchtower" zoom-min="13">
+	<rule cat="tms_man-made" e="any" k="tower:type|tower" v="observation|watchtower" zoom-min="13">
 		<symbol priority="200" display="always" id="s_tower" src="symbols/s_tower_observation.svg"
 			symbol-height="16" />
 		<rule e="any" k="*" v="*" zoom-min="16">
@@ -4705,9 +4709,9 @@ Transparency for HEX colors (100% - непрозрачный)
 		<symbol display="always" src="symbols/s_railway-crossing.svg" symbol-width="22" />
 	</rule>
 	<rule cat="tms_landnames" e="way" k="landuse"
-		v="retail|commercial|industrial|brownfield|garages|construction|greenfield" zoom-min="14">
-		<caption k="name" font-style="italic" font-family="serif" font-size="12" fill="#666666"
-			stroke="#bbbbbb" stroke-width="0.1" />
+		v="retail|commercial|brownfield|garages|construction|greenfield" zoom-min="14">
+		<caption k="name" font-style="italic" font-family="serif" font-size="12" fill="#5a5a5a"
+			stroke="#bbbbbb" stroke-width="0.5" text-wrap-width="120" />
 	</rule>
 
 	<!--  place města, atd UniGCcz, изменен by Magellan  -->

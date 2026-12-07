@@ -505,11 +505,17 @@ amenity=watering_place
 Добавил другую заливку на христианские и мусульманские кладбища
 01/12/2026
 sans_serif вместо serif на природных площадях meadow|grassland|heath|marsh|wetland|scrub|vineyard|field
-02-03/12/2026 Для LoMaps4+☝ разработаны новые правила и заливки для типов болот: swamp, bog, wet_meadow, fen, marsh
+02-03/12/2026
+Для LoMaps4+☝ разработаны новые правила и заливки для типов болот: swamp, bog, wet_meadow, fen, marsh
 names для grass|grassland" 🠕 zl=12; names болот на zl=13
 Reedbed добавлен со светлоголубой подкраской - чтобы не путать - это все-таки затопленная земля
-04/12/2026 Для LoMaps4+☝ разработаны новые правила и заливки для типов болот: tidalflat, saltmarsh
-05/12/2026 Заменил для bare_rock pathtext на caption
-06/12/2026 Правило natural=tree учитывает лиственные🌳, хвойные🌲 и остальные
+04/12/2026 
+Для LoMaps4+☝ разработаны новые правила и заливки для типов болот: tidalflat, saltmarsh
+05/12/2026
+Заменил для bare_rock pathtext на caption
+06/12/2026
+Правило natural=tree учитывает лиственные🌳, хвойные🌲 и остальные
 Правило для пересыхающих водоемов intermittent|seasonal="wwi_yes|seas_yes|yes" не содержало YES..  стало быть, какое-то их количество отображалось только названием и стрелкой! 😯 Исправлено.
 Вся пробная штриховка, относящаяся к surfaces перенесена в patterns
+07/12/2026
+выделил retail|commercial; добавил tower:type в tower для "communication"
