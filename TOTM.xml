@@ -1547,17 +1547,24 @@ Transparency for HEX colors (100% - непрозрачный)
 	</rule>
 
 	<!-- POI areas -->
-	<rule e="way" k="area" v="yes|true">
-		<rule e="way" k="highway" v="footway|pedestrian">
-			<area fill="#e4e4e4" stroke="#707070" stroke-width="0.15" />
-		</rule>
-		<rule e="way" k="highway" v="path">
-			<area fill="#9C6800" stroke="#707070" stroke-width="0.15" />
-		</rule>
-		<rule e="way" k="highway" v="service|unclassified|residential|road|living_street">
-			<area fill="#FFFFFF" stroke="#707070" stroke-width="0.15" />
+	<rule e="way" k="tunnel" v="~|no">
+		<rule e="way" k="based_on_rel|area" v="mp|yes">
+			<rule e="way" k="highway" v="footway|pedestrian" >
+				<area fill="#e4e4e4" stroke="#707070" stroke-width="0.15" />
+					<rule e="any" k="surface" v="smooth_paved|paving_stones">
+
+						<rule e="way" k="*" v="*" zoom-max="17"><area symbol-height="8"  src="file:patterns/surf_gray.svg" /></rule>
+						<rule e="way" k="*" v="*" zoom-min="18"><area symbol-height="16" src="file:patterns/surf_gray.svg" /></rule>			
+					</rule>
+					<rule e="any" k="surface" v="asphalt|concrete|cement">
+						<area fill="#aaaeb6" stroke="#707070" stroke-width="0.15" />
+					</rule>				
+				</rule>
+			<rule e="way" k="highway" v="path"><area fill="#9C6800" stroke="#707070" stroke-width="0.15" /></rule>
+			<rule e="way" k="highway" v="service|unclassified|residential|road|living_street"><area fill="#FFFFFF" stroke="#707070" stroke-width="0.15" /></rule>
 		</rule>
 	</rule>
+
 
 	<rule cat="tms_terrain" e="way" k="historic"
 		v="ruins|castle|memorial|monument|archaeological_site">
@@ -1836,7 +1843,7 @@ Transparency for HEX colors (100% - непрозрачный)
 	</rule>
 
 	<!-- bridge casings -->
-	<rule e="way" k="bridge" v="yes|true|aqueduct|viaduct|movable">
+	<rule e="way" k="bridge" v="yes|true|aqueduct|viaduct|movable|low_water_crossing">
 		<!-- walls -->
 		<!-- magellan Пути через мосты -->
 		<rule e="way" k="highway" v="steps|footway|path" zoom-min="13">
@@ -2033,8 +2040,7 @@ Transparency for HEX colors (100% - непрозрачный)
 	<!-- zoom 12- -->
 	<rule e="way" k="tunnel" v="~|no|false" zoom-max="12">
 		<rule e="way" k="area" v="~|no|false">			<!-- ХАЙВЕЙ -->
-			<rule e="way" k="highway"
-				v="tertiary|secondary_link|primary_link|trunk_link|motorway_link|secondary"
+			<rule e="way" k="highway" v="tertiary|secondary_link|primary_link|trunk_link|motorway_link|secondary"
 				zoom-min="10">
 				<line stroke="#000000" stroke-width="2.5" stroke-linecap="butt" />
 			</rule>
@@ -2318,8 +2324,7 @@ Transparency for HEX colors (100% - непрозрачный)
 					zoom-min="13">
 					<line stroke="#000000" stroke-width="0.92" stroke-linecap="round" />
 				</rule>
-				<rule e="way" k="highway"
-					v="tertiary|secondary_link|primary_link|trunk_link|motorway_link" zoom-min="13">
+				<rule e="way" k="highway" v="tertiary|secondary_link|primary_link|trunk_link|motorway_link" zoom-min="13">
 					<line stroke="#000000" stroke-width="1.80" stroke-linecap="round" />
 				</rule>
 				<rule e="way" k="highway" v="secondary" zoom-min="13">
@@ -4004,7 +4009,7 @@ Transparency for HEX colors (100% - непрозрачный)
 		<symbol priority="300" id="s_police" display="always" src="symbols/s_police.svg"
 			symbol-width="14" />
 		<caption priority="300" cat="tms_landnames" symbol-id="s_police" k="name" position="above"
-			font-style="bold" font-size="10" fill="#000000" stroke="#ffffff" stroke-width="2" />
+			font-style="bold" font-size="10" fill="#000000" stroke="#ffffff" stroke-width="2" text-wrap-width="120" />
 	</rule>
 
 	<rule cat="tms_emergency" e="any" k="amenity|building" v="fire_station">
@@ -4022,7 +4027,7 @@ Transparency for HEX colors (100% - непрозрачный)
 			symbol-width="13" />
 		<rule e="any" k="*" v="*" zoom-min="15">
 			<caption symbol-id="s_embassy" cat="tms_landnames" k="name" position="above"
-				font-style="bold" font-size="10" fill="#000000" stroke="#FFFFFF" stroke-width="2" />
+				font-style="bold" font-size="10" fill="#000000" stroke="#FFFFFF" stroke-width="2" text-wrap-width="120" />
 		</rule>
 	</rule>
 
