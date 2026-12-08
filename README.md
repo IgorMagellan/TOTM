@@ -1,7 +1,7 @@
 
 <div align="center">
   
-![TOTM LE.png](TOTM%20LE.png)    ![TOTM.png](TOTM.png)
+![TOTM.png](TOTM.png)    
   
 # TOTM - Tiramisu as OpenTopoMap
   
@@ -15,3 +15,4 @@ Contains two xml files for maps of version 3 (Locus) and for all maps of version
 
 <!-- ![кокойто.png](/symbols/s_bicycle_shop.png) 
 пример коммента -->
+![TOTM LE.png](TOTM%20LE.png) 
