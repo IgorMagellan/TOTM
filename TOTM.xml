@@ -570,12 +570,14 @@ Transparency for HEX colors (100% - непрозрачный)
 			<caption k="name" font-style="bold_italic" font-family="sans_serif" font-size="10"
 				fill="#196600" stroke="#FFFFFF" stroke-width="2.0" text-wrap-width="140" />
 		</rule>
-		<rule cat="tms_terrain" e="way" k="landuse|leisure"
-			v="allotments|industrial|village_green|recreation_ground|grass|park|garden|common|green|dog_park"
-			zoom-min="15">
+		<rule cat="tms_terrain" e="way" k="landuse|leisure"	v="allotments|industrial|common|dog_park" zoom-min="14">
 			<caption k="name" font-style="bold_italic" font-family="sans_serif" font-size="12"
 				fill="#e3055e7c" stroke="#FFFFFF" stroke-width="2.0" text-wrap-width="120" />
 		</rule>
+		<rule cat="tms_terrain" e="way" k="landuse|leisure"	v="village_green|recreation_ground|grass|park|garden|green" zoom-min="14">
+			<caption k="name" font-style="bold_italic" font-family="sans_serif" font-size="11"
+				fill="#e3028f60" stroke="#FFFFFF" stroke-width="2.0" text-wrap-width="120" />
+		</rule>		
 	</rule>
 
 	<rule cat="tms_terrain" e="way" k="natural" v="tree_row">
@@ -1552,7 +1554,6 @@ Transparency for HEX colors (100% - непрозрачный)
 			<rule e="way" k="highway" v="footway|pedestrian" >
 				<area fill="#e4e4e4" stroke="#707070" stroke-width="0.15" />
 					<rule e="any" k="surface" v="smooth_paved|paving_stones">
-
 						<rule e="way" k="*" v="*" zoom-max="17"><area symbol-height="8"  src="file:patterns/surf_gray.svg" /></rule>
 						<rule e="way" k="*" v="*" zoom-min="18"><area symbol-height="16" src="file:patterns/surf_gray.svg" /></rule>			
 					</rule>
@@ -1563,6 +1564,7 @@ Transparency for HEX colors (100% - непрозрачный)
 			<rule e="way" k="highway" v="path"><area fill="#9C6800" stroke="#707070" stroke-width="0.15" /></rule>
 			<rule e="way" k="highway" v="service|unclassified|residential|road|living_street"><area fill="#FFFFFF" stroke="#707070" stroke-width="0.15" /></rule>
 		</rule>
+		
 	</rule>
 
 
@@ -1761,7 +1763,7 @@ Transparency for HEX colors (100% - непрозрачный)
 
 		<rule e="way" k="*" v="greenhouse|temporary">
 			<rule e="way" k="*" v="*" zoom-max="17">
-				<area fill="#5f6d5f" />
+				<area fill="#436e43" />
 				<line stroke="#25912a" stroke-width="0.15" stroke-dasharray="0.4,0.8" scale="all" />
 			</rule>
 			<rule e="way" k="*" v="*" zoom-min="18">
@@ -1785,7 +1787,7 @@ Transparency for HEX colors (100% - непрозрачный)
 
 		<rule e="way" k="*" v="ruins|collapsed">
 			<rule e="way" k="*" v="*" zoom-max="17">
-				<area fill="#745d56" />
+				<area fill="#9e786c" />
 				<line stroke="#ff9673" stroke-width="0.15" stroke-dasharray="0.4,0.8" scale="all" />
 			</rule>
 			<rule e="way" k="*" v="*" zoom-min="18">
@@ -3236,10 +3238,10 @@ Transparency for HEX colors (100% - непрозрачный)
 	</rule>
 	<rule cat="tms_relief" e="node" k="natural" v="tree">   
 		<rule e="node" k="leaf_cycle|leaf_type" v="deciduous|broadleaved">
-			<symbol cat="tms_terrain" priority="10" id="tms_tree" display="always" src="symbols/s_tree.svg" symbol-height="15" />					
+			<symbol cat="tms_terrain" priority="-1" id="tms_tree" display="always" src="symbols/s_tree.svg" symbol-height="15" />					
 		</rule>	
 		<rule e="node" k="leaf_cycle|leaf_type" v="evergreen|needleleaved">   <!-- Хвойные -->
-			<symbol cat="tms_terrain" priority="10" id="tms_tree" display="always" src="symbols/s_tree_xv_1_oko.svg" symbol-width="14" />				
+			<symbol cat="tms_terrain" priority="-1" id="tms_tree" display="always" src="symbols/s_tree_xv_1_oko.svg" symbol-width="14" />				
 		</rule>
 		<rule cat="tms_terrain" e="node" k="leaf_cycle|leaf_type" v="leafless|~">
 			<circle radius="0.6" scale-radius="true" fill="#02bb02"  />

@@ -521,3 +521,9 @@ Reedbed добавлен со светлоголубой подкраской - 
 выделил retail|commercial; добавил tower:type в tower для "communication" и "observation" для совместимости с LoMapsV4
 08/12/2026 Улучшил отображение hw=pedestrian c area: для тротуарной плитки и похожих - штриховка, для асфальта и др. - более темный серый цвет
 Новая иконка! Благодарность Антону и успехов ему во всем!
+10/12/2026
+Разделил по цветам и 🠕 zl=14 landuse|leisure - зеленоватый для village_green|recreation_ground|grass|park|garden|green и
+синеватый для allotments|industrial|common|dog_park
+Добавил цветности для greenhouse|temporary и ruins|collapsed
+Для деревьев (tree) ➘ приоритетность с 10 до -1 (перекрывают некоторые названия)
+
