@@ -395,16 +395,16 @@ Transparency for HEX colors (100% - непрозрачный)
 		</rule>
 		<rule e="way" k="leaf_cycle|leaf_type" v="evergreen|needleleaved">
 			<rule e="way" k="*" v="*" zoom-min="12" zoom-max="13">
-				<area src="patterns/p_scrub_xv.svg" symbol-width="20" />
+				<area src="patterns/p_scrub_xvn3.svg" symbol-width="22" />
 			</rule>
 			<rule e="way" k="*" v="*" zoom-min="14" zoom-max="15">
-				<area src="patterns/p_scrub_xv.svg" symbol-width="28" />
+				<area src="patterns/p_scrub_xvn3.svg" symbol-width="48" />
 			</rule>
 			<rule e="way" k="*" v="*" zoom-min="16" zoom-max="17">
-				<area src="patterns/p_scrub_xv.svg" symbol-width="36" />
+				<area src="patterns/p_scrub_xvn3.svg" symbol-width="64" />
 			</rule>
 			<rule e="way" k="*" v="*" zoom-min="18">
-				<area src="patterns/p_scrub_xv.svg" symbol-width="54" />
+				<area src="patterns/p_scrub_xvn3.svg" symbol-width="72" />
 			</rule>
 		</rule>
 		<rule e="way" k="leaf_cycle|leaf_type" v="mixed">
@@ -478,7 +478,7 @@ Transparency for HEX colors (100% - непрозрачный)
 		<caption cat="tms_landnames" k="name" font-style="bold_italic" font-family="sans_serif" font-size="11" fill="#383838" stroke="#ffffff" stroke-width="2" text-wrap-width="110"/>
 
 <!-- 		<pathText cat="tms_landnames" k="name" font-style="bold_italic" font-family="sans_serif"
-				font-size="10" fill="#494949" stroke="#FFFFFF" stroke-width="2.5" dy="-1.2" />	 -->	
+				font-size="10" fill="#494949" stroke="#FFFFFF" stroke-width="2.5" dy="-1.2" />	Замена на caption -->	
 	</rule>	<!-- symbol-width="48"   -->
 
 	<rule cat="tms_terrain" e="way" k="natural" v="fell" zoom-min="13">
@@ -524,20 +524,20 @@ Transparency for HEX colors (100% - непрозрачный)
 	<rule cat="tms_terrain" e="any" k="landuse|leisure" v="military">
 		<rule cat="tms_tmilitary" e="way" k="landuse|leisure" v="military" zoom-max="11">
 			<area fill="#16df003f" />
-			<area src="patterns/military_area.svg" symbol-width="18" />
+			<area src="patterns/p_military_area.svg" symbol-width="18" />
 			<line stroke="#80ff2626" stroke-width="0.82" stroke-linecap="butt" />
 		</rule>
 		<rule cat="tms_tmilitary" e="way" k="landuse|leisure" v="military" zoom-min="12"
 			zoom-max="13">
-			<area src="patterns/military_area.svg" symbol-width="25" />
+			<area src="patterns/p_military_area.svg" symbol-width="25" />
 		</rule>
 		<rule cat="tms_tmilitary" e="way" k="landuse|leisure" v="military" zoom-min="14"
 			zoom-max="16">
-			<area src="patterns/military_area.svg" symbol-width="30" />
+			<area src="patterns/p_military_area.svg" symbol-width="30" />
 			<line stroke="#80ff2626" stroke-width="0.38" stroke-linecap="butt" />
 		</rule>
 		<rule cat="tms_tmilitary" e="way" k="landuse|leisure" v="military" zoom-min="17">
-			<area src="patterns/military_area.svg" symbol-width="40" />
+			<area src="patterns/p_military_area.svg" symbol-width="40" />
 			<line stroke="#80ff2626" stroke-width="0.26" stroke-linecap="butt" />
 		</rule>
 		<rule cat="tms_tmilitary" e="way" k="landuse|leisure" v="military" zoom-min="12">
@@ -550,7 +550,7 @@ Transparency for HEX colors (100% - непрозрачный)
 	<rule cat="tms_terrain" e="any" k="*" v="*">
 		<rule cat="tms_tmilitary" e="way" k="military" v="*" zoom-min="13">
 			<area fill="#33DF003F" />
-			<area src="patterns/military_area.svg" symbol-width="30" />
+			<area src="patterns/p_military_area.svg" symbol-width="30" />
 			<line stroke="#80ff2626" stroke-width="0.2" stroke-linecap="butt" />
 			<caption cat="tms_landnames" k="name" font-style="bold_italic" font-family="serif"
 				font-size="11" fill="#ff4000" stroke="#FFFFFF" stroke-width="1.7"
@@ -598,13 +598,11 @@ Transparency for HEX colors (100% - непрозрачный)
 	<rule cat="tms_terrain" e="way" k="barrier" v="hedge" zoom-min="14">
 		<rule e="way" k="leaf_cycle|leaf_type" v="evergreen|needleleaved">
 			<line stroke="#BF328b5a" stroke-width="0.42" stroke-linecap="round" />
-			<line stroke="#eff6fcf4" stroke-width="0.34" scale="all" stroke-dasharray="0.25,0.5"
-				stroke-linecap="butt" />
+			<line stroke="#eff6fcf4" stroke-width="0.34" scale="all" stroke-dasharray="0.25,0.5" stroke-linecap="butt" />
 		</rule>
 		<rule e="way" k="leaf_cycle|leaf_type" v="deciduous|broadleaved|mixed|~">
 			<line stroke="#bf44a53b" stroke-width="0.42" stroke-linecap="round" />
-			<line stroke="#eff6fcf4" stroke-width="0.34" scale="all" stroke-dasharray="0.25,0.5"
-				stroke-linecap="butt" />
+			<line stroke="#eff6fcf4" stroke-width="0.34" scale="all" stroke-dasharray="0.25,0.5" stroke-linecap="butt" />
 		</rule>
 	</rule>
 
@@ -1731,7 +1729,8 @@ Transparency for HEX colors (100% - непрозрачный)
 	</rule>
 
 	<!-- Buildings -->
-	<rule cat="tms_terrain" e="way" k="building" v="*">
+
+	<rule cat="tms_terrain" e="way" k="building" v="*" >
 		<rule e="way" k="*" v="*" zoom-max="14">
 			<area fill="#333333" stroke="#000000" stroke-width="0.2" />
 		</rule>
@@ -1748,6 +1747,8 @@ Transparency for HEX colors (100% - непрозрачный)
 			<area fill="#f3f3f3" stroke="#5e5e5e" stroke-width="0.11" />
 			<area src="patterns/p_building.svg" symbol-height="8" />
 		</rule>
+
+
 
 		<rule e="way" k="*" v="construction">
 			<rule e="way" k="*" v="*" zoom-max="17">
@@ -1798,6 +1799,7 @@ Transparency for HEX colors (100% - непрозрачный)
 		</rule>
 
 	</rule>
+
 
 	<rule cat="tms_culture" e="any" k="historic|building" v="ruins" zoom-min="15">
 		<symbol src="symbols/s_ruins.svg" display="always" symbol-height="12" />
@@ -3813,14 +3815,14 @@ Transparency for HEX colors (100% - непрозрачный)
 	<!-- вставить сюда bicycle_parking для Lomaps-->
 
 	<rule cat="tms_trans-priv" e="any" k="shop" v="*">
-		<rule e="any" k="*" v="car">
+		<rule e="any" k="*" v="car" zoom-min="14">
 			<symbol priority="245" id="tms_carshop" display="always" src="symbols/s_car-shop.svg"
 				symbol-width="17" />
 			<caption k="name" symbol-id="tms_carshop" priority="135" cat="tms_landnames"
 				position="above" font-size="10" font-style="bold" fill="#552200" stroke="#FFFFFF"
 				stroke-width="2" />
 		</rule>
-		<rule e="any" k="*" v="motorcycle">
+		<rule e="any" k="*" v="motorcycle" zoom-min="14">
 			<symbol priority="245" id="tms_motshop" display="always"
 				src="symbols/s_shop_motorcycle.svg" symbol-width="17" />
 			<caption k="name" symbol-id="tms_motshop" priority="135" cat="tms_landnames"
@@ -3950,7 +3952,7 @@ Transparency for HEX colors (100% - непрозрачный)
 	</rule>
 
 	<!-- emergency hospital, pharmacy, doctors -->
-	<rule cat="tms_emergency" e="any" k="amenity" v="hospital">
+	<rule cat="tms_emergency" e="any" k="amenity" v="hospital" zoom-min="12" >
 		<symbol id="s_hospital" priority="400" display="always" src="symbols/s_hospital.svg"
 			symbol-width="14" />
 		<caption priority="400" symbol-id="s_hospital" cat="tms_landnames" k="name" position="above"
@@ -3958,7 +3960,7 @@ Transparency for HEX colors (100% - непрозрачный)
 			stroke-width="2" text-wrap-width="120" />
 	</rule>
 
-	<rule cat="tms_emergency" e="any" k="amenity" v="pharmacy">
+	<rule cat="tms_emergency" e="any" k="amenity" v="pharmacy" zoom-min="12" >
 		<symbol id="s_pharmacy" priority="300" display="always" src="symbols/s_pharmacy.svg"
 			symbol-width="13" />
 		<caption priority="300" symbol-id="s_pharmacy" cat="tms_landnames" k="name" position="above"
@@ -4007,7 +4009,7 @@ Transparency for HEX colors (100% - непрозрачный)
 		<symbol priority="310" src="symbols/s_telephone.svg" symbol-width="13" />
 	</rule>
 
-	<rule cat="tms_emergency" e="any" k="amenity" v="police|ranger_station">
+	<rule cat="tms_emergency" e="any" k="amenity" v="police|ranger_station" zoom-min="12" >
 		<symbol priority="300" id="s_police" display="always" src="symbols/s_police.svg"
 			symbol-width="14" />
 		<caption priority="300" cat="tms_landnames" symbol-id="s_police" k="name" position="above"
@@ -4732,13 +4734,13 @@ Transparency for HEX colors (100% - непрозрачный)
 				stroke="#ffffff" stroke-width="2" />
 		</rule>
 		<rule e="any" k="place" v="suburb|neighbourhood|quarter" zoom-min="12" zoom-max="13">
-			<caption priority="505" k="name" cat="tms_landnames" font-style="bold_italic"
-				font-family="serif" font-size="13" fill="#80000000" stroke="#B3FFFFFF"
+			<caption priority="505" k="name" cat="tms_landnames" font-style="bold"
+				font-family="serif" font-size="14" fill="#ec000000" stroke="#d7ffffff"
 				stroke-width="3" />
 		</rule>
-		<rule e="any" k="place" v="suburb|neighbourhood|quarter" zoom-min="14">
-			<caption priority="505" k="name" cat="tms_landnames" font-style="bold_italic"
-				font-family="serif" font-size="14" fill="#80000000" stroke="#B3FFFFFF"
+		<rule e="any" k="place" v="suburb|neighbourhood|quarter" zoom-min="14" zoom-max="15">
+			<caption priority="505" k="name" cat="tms_landnames" font-style="bold"
+				font-family="serif" font-size="15" fill="#be000000" stroke="#d0ffffff"
 				stroke-width="3" />
 		</rule>
 		<rule e="any" k="place" v="village" zoom-min="11">
