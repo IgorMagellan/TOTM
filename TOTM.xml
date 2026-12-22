@@ -384,7 +384,7 @@ Transparency for HEX colors (100% - непрозрачный)
 				<area src="patterns/p_scrub_ls.svg" symbol-width="24" />
 			</rule>
 			<rule e="way" k="*" v="*" zoom-min="14" zoom-max="15">
-				<area src="patterns/p_scrub_ls.svg" symbol-width="32" />
+				<area src="patterns/p_scrub_ls.svg" symbol-width="36" />
 			</rule>
 			<rule e="way" k="*" v="*" zoom-min="16" zoom-max="17">
 				<area src="patterns/p_scrub_ls.svg" symbol-width="42" />
@@ -409,16 +409,16 @@ Transparency for HEX colors (100% - непрозрачный)
 		</rule>
 		<rule e="way" k="leaf_cycle|leaf_type" v="mixed">
 			<rule e="way" k="*" v="*" zoom-min="12" zoom-max="13">
-				<area src="patterns/p_scrub_mx.svg" symbol-width="26" />
+				<area src="patterns/p_scrub_mixed.svg" symbol-width="28" />
 			</rule>
 			<rule e="way" k="*" v="*" zoom-min="14" zoom-max="15">
-				<area src="patterns/p_scrub_mx.svg" symbol-width="30" />
+				<area src="patterns/p_scrub_mixed.svg" symbol-width="42" />
 			</rule>
 			<rule e="way" k="*" v="*" zoom-min="16" zoom-max="17">
-				<area src="patterns/p_scrub_mx.svg" symbol-width="40" />
+				<area src="patterns/p_scrub_mixed.svg" symbol-width="58" />
 			</rule>
 			<rule e="way" k="*" v="*" zoom-min="18">
-				<area src="patterns/p_scrub_mx.svg" symbol-width="56" />
+				<area src="patterns/p_scrub_mixed.svg" symbol-width="68" />
 			</rule>
 		</rule>
 		<rule e="way" k="leaf_cycle|leaf_type" v="leafless|~">
@@ -620,10 +620,10 @@ Transparency for HEX colors (100% - непрозрачный)
 		<!-- contour lines level 14-15 -->
 		<rule e="way" k="contour_ext" v="*" zoom-min="14" zoom-max="15">
 			<rule e="way" k="contour_ext" v="elevation_minor">
-				<line stroke="#d45500" stroke-width="0.10" curve="cubic" />
+				<line stroke="#d45500" stroke-width="0.09" curve="cubic" />
 			</rule>
 			<rule e="way" k="contour_ext" v="elevation_medium|elevation_major">
-				<line stroke="#d45500" stroke-width="0.25" curve="cubic" />
+				<line stroke="#d45500" stroke-width="0.22" curve="cubic" />
 				<!-- <line stroke="#d45500" dy="-0.5" stroke-width="1.4" stroke-dasharray="0.8,70"
 				stroke-linecap="butt" /> -->						<!-- бергштрих -->
 				<pathText k="ele" font-style="bold" font-size="8" fill="#bc7e55" stroke="#ffffff"
@@ -633,12 +633,12 @@ Transparency for HEX colors (100% - непрозрачный)
 		<!-- contour lines level 16-17 -->
 		<rule e="way" k="contour_ext" v="*" zoom-min="16" zoom-max="17">
 			<rule e="way" k="contour_ext" v="elevation_minor">
-				<line stroke="#d45500" stroke-width="0.08" curve="cubic" />
+				<line stroke="#d45500" stroke-width="0.05" curve="cubic" />
 				<!-- <line stroke="#d45500" dy="-0.2" stroke-width="0.6" stroke-dasharray="0.5,40"
 				stroke-linecap="butt" /> 	 -->				<!-- бергштрих -->
 			</rule>
 			<rule e="way" k="contour_ext" v="elevation_medium|elevation_major">
-				<line stroke="#d45500" stroke-width="0.2" curve="cubic" />
+				<line stroke="#d45500" stroke-width="0.14" curve="cubic" />
 				<!-- <line stroke="#d45500" dy="-0.6" stroke-width="1.0" stroke-dasharray="0.8,90"
 				stroke-linecap="butt" /> 	 -->				<!-- бергштрих -->
 				<pathText k="ele" font-style="bold" font-size="8" fill="#bc7e55" stroke="#ffffff"
@@ -648,12 +648,12 @@ Transparency for HEX colors (100% - непрозрачный)
 		<!-- contour lines level 18 and above -->
 		<rule e="way" k="contour_ext" v="*" zoom-min="18">
 			<rule e="way" k="contour_ext" v="elevation_minor">
-				<line stroke="#d45500" stroke-width="0.05" curve="cubic" />
+				<line stroke="#d45500" stroke-width="0.04" curve="cubic" />
 				<!-- <line stroke="#d45500" dy="-0.2" stroke-width="0.5" stroke-dasharray="0.4,50"
 				stroke-linecap="butt" />  -->				<!-- бергштрих -->
 			</rule>
 			<rule e="way" k="contour_ext" v="elevation_medium|elevation_major">
-				<line stroke="#d45500" stroke-width="0.12" curve="cubic" />
+				<line stroke="#d45500" stroke-width="0.10" curve="cubic" />
 				<!-- <line stroke="#d45500" dy="-0.3" stroke-width="0.6" stroke-dasharray="0.8,90"
 				stroke-linecap="butt" /> 	 -->				<!-- бергштрих -->
 				<pathText k="ele" font-style="bold" font-size="9" fill="#bc7e55" stroke="#ffffff"
@@ -3939,14 +3939,14 @@ Transparency for HEX colors (100% - непрозрачный)
 			</rule>
 		</rule>
 
-		<rule e="any" k="safety_rope" v="sr_yes" zoom-min="14">
+		<rule e="any" k="safety_rope" v="sr_yes|yes" zoom-min="14">
 			<symbol priority="250" display="always" src="symbols/s_safety_rope.svg"
 				symbol-width="13" />
 		</rule>
-		<rule e="any" k="ladder" v="ld_yes" zoom-min="14">
+		<rule e="any" k="ladder" v="ld_yes|yes" zoom-min="14">
 			<symbol priority="250" display="always" src="symbols/s_ladder.svg" symbol-width="13" />
 		</rule>
-		<rule e="any" k="rungs" v="rn_yes" zoom-min="14">
+		<rule e="any" k="rungs" v="rn_yes|yes" zoom-min="14">
 			<symbol priority="250" display="always" src="symbols/s_rungs.svg" symbol-width="13" />
 		</rule>
 	</rule>
