@@ -1,8 +1,8 @@
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-* TOTM версия 2.4 (mapsforge) *
+* TOTM версия 2.6 (mapsforge) *
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-for mapsforge V4+
+for mapsforge V5
 
 ВЕРСИЯ 2.0 (16/6/2019)
 remove all: dp;fill-sea-areas="0";curve="cubic";scale-font-size;fontset-family="sans-book";rotate_up="false";stroke-opacity;force-draw="1"
@@ -352,3 +352,4 @@ Reedbed добавлен со светлоголубой подкраской - 
 Перерисовал паттерн смешанного кустарника; изменил толщины контурных линий в сторону уменьшения.
 Разделил версии, почистил графику, TOTM LE для Lomaps V3 архивирована и 🡲 в отдельный релиз
 
+RELEASE V2.5

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-* TOTM версия 2.7 (mapsforge) *
+* TOTM версия 2.5 (mapsforge) *
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 for mapsforge V4+
 
@@ -32,7 +32,7 @@ Transparency for HEX colors (100% - непрозрачный)
 	base-stroke-width="1.0" base-text-size="1.0"
 	version="5" map-background="#ffffff" map-background-outside="#ffffff">
 
-	<stylemenu id="totm_2_7" defaultvalue="tms_hiking" defaultlang="en">
+	<stylemenu id="totm_2_5" defaultvalue="tms_hiking" defaultlang="en">
 
 		<!-- Layers -->
 		<layer id="tms_contours" enabled="true">
@@ -182,8 +182,8 @@ Transparency for HEX colors (100% - непрозрачный)
 		</layer>
 		<!-- Base -->
 		<layer id="tms_hiking" visible="true">
-			<name lang="en" value="Topographic map v2.7" />
-			<name lang="ru" value="Топокарта v2.7" />
+			<name lang="en" value="Topographic map v2.5" />
+			<name lang="ru" value="Топокарта v2.5" />
 			<cat id="tms_tracks" />
 			<cat id="tms_hk" />
 			<overlay id="tms_terrain" />
