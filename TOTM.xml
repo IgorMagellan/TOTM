@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-* TOTM версия 2.5 (mapsforge) *
+* TOTM версия 2.6 (mapsforge) *
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 for mapsforge V4+
 
@@ -26,13 +26,12 @@ Transparency for HEX colors (100% - непрозрачный)
 55% — 8C  50% — 80  45% — 73  40% — 66  35% — 59  30% — 4D  25% — 40  20% — 33  15% — 26
 10% — 1A  5% — 0D  0% — 00
 -->
-<rendertheme xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xmlns="http://mapsforge.org/renderTheme"
+<rendertheme xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://mapsforge.org/renderTheme"
 	xsi:schemaLocation="http://mapsforge.org/renderTheme https://github.com/mapsforge/mapsforge/raw/master/resources/renderTheme.xsd"
 	base-stroke-width="1.0" base-text-size="1.0"
 	version="5" map-background="#ffffff" map-background-outside="#ffffff">
 
-	<stylemenu id="totm_2_5" defaultvalue="tms_hiking" defaultlang="en">
+	<stylemenu id="totm_2_6" defaultvalue="tms_hiking" defaultlang="en">
 
 		<!-- Layers -->
 		<layer id="tms_contours" enabled="true">
@@ -182,8 +181,8 @@ Transparency for HEX colors (100% - непрозрачный)
 		</layer>
 		<!-- Base -->
 		<layer id="tms_hiking" visible="true">
-			<name lang="en" value="Topographic map v2.5" />
-			<name lang="ru" value="Топокарта v2.5" />
+			<name lang="en" value="Topographic map v2.6" />
+			<name lang="ru" value="Топокарта v2.6" />
 			<cat id="tms_tracks" />
 			<cat id="tms_hk" />
 			<overlay id="tms_terrain" />
@@ -232,10 +231,16 @@ Transparency for HEX colors (100% - непрозрачный)
 
 	<rule cat="tms_terrain" e="way" k="boundary" v="~" zoom-min="11">
 		<rule e="way" k="leisure" v="park" closed="yes">
-			<area fill="#80a9df82" />
+			<area fill="#60a9df82" />  
+			<!-- исходное 40a9df82 веселое- 7c94e45c-->   
 		</rule>
 	</rule>
 
+<!-- 	из тапиолы	<rule cat="tms_terrain" e="way" k="leisure" v="park" closed="yes" zoom-min="11">
+		<line stroke="#4000661A" stroke-width="0.26" stroke-dasharray="0.9, 2" />
+		<area fill="#FFEBFAB5" />
+	</rule>
+ -->
 	<!-- landcover -->
 	<rule cat="tms_terrain" e="way" k="landuse" v="residential|farmyard" zoom-min="10">
 		<rule e="way" k="landuse|amenity" v="residential|farmyard" zoom-min="10" zoom-max="13">
@@ -293,33 +298,63 @@ Transparency for HEX colors (100% - непрозрачный)
 		<area fill="#F2D9D7" stroke="#ceadaa" stroke-width="0.2" /> <!--   d3f2d9d7 порозовее-->
 	</rule>
 
-	<rule cat="tms_terrain" e="way" k="landuse"
-		v="industrial|brownfield|railway|garages|construction" zoom-min="13">
+	<rule cat="tms_terrain" e="way" k="leisure" v="garden|golf_course|common" zoom-min="13">
+		<area fill="#BBC7F1A3" stroke="#806FC18E" stroke-width="0.2" />
+	</rule>
+	<rule cat="tms_terrain" e="way" k="landuse" v="village_green|recreation_ground|greenfield"
+		zoom-min="13">
+		<area fill="#BBBDE3CB" stroke="#6FC13D" stroke-width="0.2" />
+	</rule>
+	<rule cat="tms_terrain" e="way" k="landuse" v="allotments" zoom-min="13">
+		<area src="patterns/allotments.png" />
+	</rule>
+
+	<rule cat="tms_terrain" e="way" k="landuse"	v="industrial|brownfield|railway|garages|construction" zoom-min="13">
 		<area fill="#BBC9DDDD" />
 	</rule>
 	
-	<rule cat="tms_terrain" e="way" k="landuse"	v="retail|commercial" zoom-min="13">
+	<rule cat="tms_terrain" e="way" k="landuse"	v="retail|commercial" zoom-min="13" closed="yes">
 		<area fill="#7cf9ddfa" />    <!-- 7cf1dcf1 -->
 	</rule>
 
-	<rule cat="tms_terrain" e="way" k="landuse|natural" v="field|farm|farmland" zoom-min="13">
+	<rule cat="tms_terrain" e="way" k="landuse|natural" v="field|farm|farmland" zoom-min="13" closed="yes">
 		<area src="patterns/p_farmland.svg" symbol-width="128" />
 	</rule>
-	<rule cat="tms_terrain" e="way" k="landuse" v="orchard" zoom-min="13">
+	<rule cat="tms_terrain" e="way" k="landuse" v="orchard" zoom-min="13" closed="yes">
 		<area src="patterns/p_orchard.svg" stroke="#E4E4E4" stroke-width="0.2" symbol-width="30" />
 	</rule>
-	<rule cat="tms_terrain" e="way" k="landuse" v="vineyard" zoom-min="13">
+	<rule cat="tms_terrain" e="way" k="landuse" v="vineyard" zoom-min="13" closed="yes">
 		<area src="patterns/p_vineyard.svg" stroke="#E4E4E4" stroke-width="0.2" symbol-width="20" />
 	</rule>
 
-	<rule cat="tms_terrain" e="way" k="landuse" v="landfill" zoom-min="12">
+	<rule cat="tms_terrain" e="way" k="landuse" v="plant_nursery" closed="yes">
+		<rule e="any" k="*" v="*" zoom-max="14">			  <area src="patterns/p_plant_nursery.svg" symbol-height="10" /></rule>
+		<rule e="any" k="*" v="*" zoom-min="15" zoom-max="16"><area src="patterns/p_plant_nursery.svg" symbol-height="20" /></rule>
+		<rule e="any" k="*" v="*" zoom-min="17">			  <area src="patterns/p_plant_nursery.svg" symbol-height="30" /></rule>			
+		<line stroke="#E4E4E4" stroke-width="0.2" />
+	</rule> 
+
+	<rule cat="tms_terrain" e="way" k="landuse" v="landfill" zoom-min="12" closed="yes">
 		<area src="patterns/p_scree.png" symbol-width="64" />
 		<area fill="#CCF2EFE4" stroke="#9EA199" stroke-width="0.2" />
 	</rule>
 
-	<rule cat="tms_terrain" e="way" k="landuse" v="quarry" zoom-min="12">
+	<rule cat="tms_terrain" e="way" k="landuse" v="quarry" zoom-min="12" closed="yes">
 		<area fill="#80F2EFE4" />
 		<area src="patterns/quarry.svg" symbol-width="10" />
+	</rule>
+
+
+
+	<rule cat="tms_terrain" e="way" k="landuse|amenity" v="cemetery|grave_yard" zoom-min="13">
+		<area fill="#adc4b6" stroke="#333333" stroke-width="0.24" />
+		<!-- не смог побороть с правилом  religion=christian как будто в данных карты ОАМ нет christian -->
+		<rule e="way" k="religion" v="christian|~"> 
+			<area src="patterns/p_christian_18.svg" symbol-width="18" />
+		</rule>	
+		<rule e="way" k="religion" v="muslim">
+			<area src="patterns/p_muslim_128.svg" symbol-width="18" />
+		</rule>	
 	</rule>
 
 	<!-- vegetation Растительность и природные площадные объекты и заливки -->
@@ -485,40 +520,16 @@ Transparency for HEX colors (100% - непрозрачный)
 		<area src="patterns/p_fell.svg" symbol-width="25" />
 	</rule>
 
-
-	<!-- Misc land use  Тоже наверх?-->
-
-	<rule cat="tms_terrain" e="way" k="leisure" v="garden|golf_course|common" zoom-min="13">
-		<area fill="#BBC7F1A3" stroke="#806FC18E" stroke-width="0.2" />
-	</rule>
-	<rule cat="tms_terrain" e="way" k="landuse" v="village_green|recreation_ground|greenfield"
-		zoom-min="13">
-		<area fill="#BBBDE3CB" stroke="#6FC13D" stroke-width="0.2" />
-	</rule>
-	<rule cat="tms_terrain" e="way" k="landuse" v="allotments" zoom-min="13">
-		<area src="patterns/allotments.png" />
-	</rule>
-
 	<rule cat="tms_terrain" e="way" k="landuse|amenity" v="cemetery|grave_yard" zoom-min="13">
-		<area fill="#adc4b6" stroke="#333333" stroke-width="0.24" />
-		<!-- не смог побороть с правилом  religion=christian -->
-		<area src="patterns/p_christian_18.svg" symbol-width="18"  />
-
-		<!-- <rule e="way" k="religion" v="christian"> 
-			<area src="patterns/p_christian_18.svg" symbol-width="18" />
-		</rule> -->
-		<rule e="way" k="religion" v="muslim">
-			<area src="patterns/p_muslim_128.svg" symbol-width="18" />
-		</rule>
-
 		<rule e="way" k="*" v="*" zoom-min="15">
 			<symbol id="s_cemetery" src="symbols/s_cemetery.svg" symbol-width="16" />
 		</rule>
 		<caption cat="tms_landnames" symbol-id="s_cemetery" position="below" k="name"
-			font-style="bold_italic" font-family="serif" font-size="11" fill="#004D66"
-			stroke="#FFFFFF" stroke-width="1.4" text-wrap-width="120" />
-
+			font-style="bold_italic" font-family="serif" font-size="11" fill="#01445a"
+			stroke="#FFFFFF" stroke-width="2.1" text-wrap-width="120" />
 	</rule>
+
+<!-- здесь был landuse=industrial|brownfield|railway|garages|construction -->
 
 	<!-- military -->
 	<rule cat="tms_terrain" e="any" k="landuse|leisure" v="military">
@@ -566,7 +577,7 @@ Transparency for HEX colors (100% - непрозрачный)
 				fill="#444444" stroke="#FFFFFF" stroke-width="2.0" text-wrap-width="140" />
 		</rule>
 		<rule cat="tms_terrain" e="way" k="natural|landuse"
-			v="meadow|grassland|heath|marsh|wetland|scrub|vineyard|field" zoom-min="13">
+			v="meadow|grassland|heath|marsh|wetland|scrub|vineyard|field|plant_nursery" zoom-min="13">
 			<caption k="name" font-style="bold_italic" font-family="sans_serif" font-size="10"
 				fill="#196600" stroke="#FFFFFF" stroke-width="2.0" text-wrap-width="140" />
 		</rule>
@@ -1626,7 +1637,8 @@ Transparency for HEX colors (100% - непрозрачный)
 
 	<rule cat="tms_terrain" e="way" k="leisure" v="track|byway|ls_track" closed="yes">
 		<rule e="way" k="area|based_on_rel" v="yes|true|mp">
-			<area fill="#BBBDE3CB" stroke="#6FC18E" stroke-width="0.025" />
+			<area fill="#BBBDE3CB" stroke="#155e31" stroke-width="0.025" />
+			<!-- <area fill="#BBBDE3CB" stroke="#6FC18E" stroke-width="0.025" /> -->
 		</rule>
 		<rule e="way" k="area|based_on_rel" v="area_no|no|false|~">
 			<line stroke="#6FC18E" stroke-width="0.8" />
@@ -1748,8 +1760,6 @@ Transparency for HEX colors (100% - непрозрачный)
 			<area src="patterns/p_building.svg" symbol-height="8" />
 		</rule>
 
-
-
 		<rule e="way" k="*" v="construction">
 			<rule e="way" k="*" v="*" zoom-max="17">
 				<area fill="#888888" />
@@ -1802,11 +1812,11 @@ Transparency for HEX colors (100% - непрозрачный)
 
 
 	<rule cat="tms_culture" e="any" k="historic|building" v="ruins" zoom-min="15">
-		<symbol src="symbols/s_ruins.svg" display="always" symbol-height="12" />
+		<symbol src="symbols/s_ruins.svg" priority="5" display="always" symbol-height="12" />
 	</rule>
 
 	<rule cat="tms_terrain" zoom-min="17" e="way" k="building" v="*">
-		<caption cat="tms_landnames" priority="0" k="name" font-style="bold" dy="-16" font-size="10"
+		<caption cat="tms_landnames" priority="0" k="name" font-style="bold" dy="-1.8" font-size="10"
 			fill="#333333" stroke="#FFFFFF" stroke-width="2" text-wrap-width="120"/>
 	</rule>
 	<!-- aeroways -->
@@ -2865,8 +2875,19 @@ Transparency for HEX colors (100% - непрозрачный)
 					<caption k="name" priority="103" font-style="italic" font-size="10"
 						fill="#2020ff" stroke="#E5FFFFFF" stroke-width="2" />
 				</rule>
-			</rule>
+			</rule>		
 		</rule>
+		<!--  для Lomaps -->
+		<rule cat="tms_terrain" e="way" k="landuse|natural" v="reservoir|basin|water">
+			<rule e="way" k="*" v="*" zoom-min="14" zoom-max="15">
+				<caption cat="tms_landnames" k="name" font-style="bold_italic" font-family="serif" font-size="11" fill="#076ebd" 
+						stroke="#E5FFFFFF" stroke-width="3" priority="102" text-wrap-width="110"/>
+			</rule>
+			<rule e="way" k="*" v="*" zoom-min="16">
+				<caption cat="tms_landnames" k="name" font-style="bold_italic" font-family="serif" font-size="12" fill="#118ff0" 
+						stroke="#E5FFFFFF" stroke-width="4" priority="102" text-wrap-width="110"/>
+			</rule>
+		</rule>			
 
 		<rule cat="tms_oopt" e="node" k="boundary" v="aboriginal_lands">
 			<rule e="any" k="bBoxWeight" v="xxxlarge|xxlarge|xlarge" zoom-max="8">
@@ -3015,13 +3036,13 @@ Transparency for HEX colors (100% - непрозрачный)
 					font-size="11" fill="#7DB3B3" stroke="#7DB3B3" stroke-width="2" />
 			</rule>
 		</rule>
-
+		<!-- мыс -->
 		<rule e="any" k="natural" v="cape">
 			<caption k="name" font-style="italic" font-family="serif" font-size="10" fill="#444444"
 				stroke="#888888" stroke-width="0.1" />
 		</rule>
 
-		<rule e="any" k="natural" v="valley|canyon|peninsula|bay|fjord">
+		<rule e="any" k="natural" v="valley|canyon|peninsula|bay|fjord" zoom-min="12">
 			<rule e="node" k="*" v="*">
 				<caption k="name" font-style="italic" font-family="serif" font-size="11"
 					fill="#444444" stroke="#888888" stroke-width="0.1" />
@@ -3043,7 +3064,7 @@ Transparency for HEX colors (100% - непрозрачный)
 		</rule>
 
 		<rule e="any" k="place" v="islet">
-			<caption priority="500" k="name" font-style="italic" font-family="serif" font-size="10"
+			<caption priority="80" k="name" font-style="italic" font-family="serif" font-size="10"
 				fill="#444444" stroke="#888888" stroke-width="0.2" />
 			<rule e="any" k="*" v="*">
 				<caption k="ele" priority="-5" dy="25" font-size="9" font-style="italic"
@@ -3053,15 +3074,15 @@ Transparency for HEX colors (100% - непрозрачный)
 
 		<rule e="any" k="place" v="island">
 			<rule e="any" k="bBoxWeight" v="xxxlarge|xxlarge|xlarge|large">
-				<caption priority="540" k="name" font-style="bold_italic" font-family="serif"
+				<caption priority="90" k="name" font-style="bold_italic" font-family="serif"
 					font-size="14" fill="#444444" stroke="#888888" stroke-width="0.1" />
 			</rule>
 			<rule e="any" k="bBoxWeight" v="mid|small|~">
-				<caption priority="540" k="name" font-style="bold_italic" font-family="serif"
+				<caption priority="90" k="name" font-style="bold_italic" font-family="serif"
 					font-size="12" fill="#444444" stroke="#888888" stroke-width="0.1" />
 			</rule>
 			<rule e="any" k="bBoxWeight" v="xsmall|tiny">
-				<caption priority="540" k="name" font-style="bold_italic" font-family="serif"
+				<caption priority="90" k="name" font-style="bold_italic" font-family="serif"
 					font-size="11" fill="#444444" stroke="#888888" stroke-width="0.1" />
 			</rule>
 			<rule e="any" k="*" v="*">
@@ -3517,7 +3538,11 @@ Transparency for HEX colors (100% - непрозрачный)
 			<symbol priority="415" display="always" id="s_barrier" src="symbols/s_cattle_grid5.svg"
 				symbol-height="16" />
 		</rule>
-
+		
+		<rule e="any" k="*" v="*" zoom-min="16">
+			<caption cat="tms_landnames" k="name" symbol-id="s_barrier" position="above"
+				font-style="bold" font-size="9" fill="#fa3b0b" stroke="#E5FFFFFF" stroke-width="2" />
+		</rule>
 	</rule>
 
 	<!-- fords -->
@@ -3715,13 +3740,12 @@ Transparency for HEX colors (100% - непрозрачный)
 				symbol-height="17" />
 		</rule>
 		<rule e="any" k="amenity" v="marketplace">
-			<symbol priority="245" id="tms_shop" display="always" src="symbols/s_marketplace.svg"
-				symbol-width="17" />
+			<symbol priority="245" id="tms_shop" display="always" src="symbols/s_marketplace.svg" symbol-width="17" />
 		</rule>
-		<rule e="any" k="amenity" v="ice_cream">
-			<symbol priority="164" id="tms_shop" display="always" src="symbols/s_ice_cream.svg"
-				symbol-height="17" />
+		<rule e="any" k="shop|amenity" v="ice_cream">
+			<symbol priority="164" id="tms_shop" display="always" src="symbols/s_ice_cream.svg"	symbol-height="17" />
 		</rule>
+
 		<rule e="any" k="shop" v="mall">
 			<symbol priority="250" id="tms_shop" display="always" src="symbols/s_mall3.svg"
 				symbol-width="20" />
