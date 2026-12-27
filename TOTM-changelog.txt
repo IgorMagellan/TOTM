@@ -350,19 +350,22 @@ Reedbed добавлен со светлоголубой подкраской - 
 Переделал паттерны хвойного кустарника, военных территорий. Изменены подписи для suburb|neighbourhood|quarter на раниие зумы
 22/12/2026
 Перерисовал паттерн смешанного кустарника; изменил толщины контурных линий в сторону уменьшения.
-Разделил версии, почистил графику, TOTM LE для Lomaps V3 архивирована и 🡲 в отдельный релиз
+Разделил версии, почистил графику, TOTM LE для Lomaps V3 архивирована и 🡲 в отдельный релиз 
+(https://github.com/IgorMagellan/TOTM/releases/tag/TOTM_LE_V3_EOL)
 
 RELEASE V2.5
 
 24/12/2026
 Разделил заливку и надпись с иконкой cemetery|grave_yard, заливку поставил выше леса и кустарников
-Также 🠕 leisure=garden|golf_course|common
-также 🠕 landuse=industrial|brownfield|railway|garages|construction 
+Также 🡩 leisure=garden|golf_course|common
+также 🡩 landuse=industrial|brownfield|railway|garages|construction 
 25/12/2026
 Изменил цвета leisure=park и track|byway|ls_track, надпись cemetery
 Добавлен питомник растений LU=plant_nursery (есть только в ОАМ)
 Name у большинства building c dy="-16" 🡶 до dy="-1.8"
 Добавил подписи у остальных barriers
-Добавил компромиссное правило для имен водоемов в Lomaps - на way (У ОАМ - node)
+Добавил компромиссное правило для названий водоемов в Lomaps - на way (У ОАМ - node)
 У островов (island) priority 🡶 c 540 до 90
-
+27/12/2026
+Переделал прерывистые линии пересыхающих рек и ручьев по стандарту гидрографии, обводку леса
+Разделил rock|stone|bare_rock|bedrock
