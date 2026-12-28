@@ -335,16 +335,14 @@ Transparency for HEX colors (100% - непрозрачный)
 	
 	<!-- Свалка -->
 	<rule cat="tms_terrain" e="way" k="landuse" v="landfill" zoom-min="12" closed="yes">
-		<area src="patterns/p_scree.png" symbol-width="64" />
-		<area fill="#CCF2EFE4" stroke="#9EA199" stroke-width="0.2" />
+		<area src="patterns/p_shingle_tms.svg" symbol-width="64" />
+		<area fill="#cce2ddca" stroke="#9EA199" stroke-width="0.2" />
 	</rule>
-
+	<!-- Карьер -->
 	<rule cat="tms_terrain" e="way" k="landuse" v="quarry" zoom-min="12" closed="yes">
 		<area fill="#80F2EFE4" />
 		<area src="patterns/quarry.svg" symbol-width="10" />
 	</rule>
-
-
 
 	<rule cat="tms_terrain" e="way" k="landuse|amenity" v="cemetery|grave_yard" zoom-min="13">
 		<area fill="#adc4b6" stroke="#333333" stroke-width="0.24" />
@@ -379,18 +377,12 @@ Transparency for HEX colors (100% - непрозрачный)
 		<rule e="way" k="*" v="*" zoom-min="14" zoom-max="15"><line stroke="#00661A" scale="all" stroke-width="0.24" stroke-dasharray="0.37, 0.32" stroke-linecap="butt" /></rule>
 		<rule e="way" k="*" v="*" zoom-min="16" zoom-max="16"><line stroke="#00661A" scale="all" stroke-width="0.20" stroke-dasharray="0.31, 0.27" stroke-linecap="butt" /></rule>
 		<rule e="way" k="*" v="*" zoom-min="17" zoom-max="17"><line stroke="#1C9E1F" scale="all" stroke-width="0.18" stroke-dasharray="0.28, 0.24" stroke-linecap="butt" /></rule>
-   <!-- <rule e="way" k="*" v="*" zoom-min="17" zoom-max="17"><line stroke="#1C9E1F" scale="all" stroke-width="0.14" stroke-dasharray="0.22, 0.24" stroke-linecap="butt" />			 -->		
 		<rule e="way" k="*" v="*" zoom-min="18" zoom-max="18"><line stroke="#1C9E1F" scale="all" stroke-width="0.15" stroke-dasharray="0.23, 0.20" stroke-linecap="butt" /></rule>
 		<rule e="way" k="*" v="*" zoom-min="19">	 		  <line stroke="#1C9E1F" scale="all" stroke-width="0.14" stroke-dasharray="0.22, 0.19" stroke-linecap="butt" />
 		</rule>
 	</rule>
 
-<!-- 	<rule e="way" k="*" v="*" zoom-min="14" zoom-max="15"><line stroke="#00661A" scale="all" stroke-width="0.22" stroke-dasharray="0.40, 0.36" stroke-linecap="butt" /></rule>
-	<rule e="way" k="*" v="*" zoom-min="16" zoom-max="16"><line stroke="#00661A" scale="all" stroke-width="0.20" stroke-dasharray="0.34, 0.29" stroke-linecap="butt" /></rule>
-	<rule e="way" k="*" v="*" zoom-min="17" zoom-max="17"><line stroke="#1C9E1F" scale="all" stroke-width="0.14" stroke-dasharray="0.22, 0.24" stroke-linecap="butt" />					
-	<rule e="way" k="*" v="*" zoom-min="18" zoom-max="18"><line stroke="#1C9E1F" scale="all" stroke-width="0.15" stroke-dasharray="0.22, 0.20" stroke-linecap="butt" /></rule>
-	<rule e="way" k="*" v="*" zoom-min="19">	 		  <line stroke="#1C9E1F" scale="all" stroke-width="0.14" stroke-dasharray="0.20, 0.16" stroke-linecap="butt" />
-	 -->
+
 	<rule cat="tms_terrain" e="way" k="natural|landuse" v="grass|grassland" zoom-min="12">
 		<area fill="#90E6FFDB" />
 		<area src="patterns/meadow-m-2.svg" symbol-width="16" />
@@ -403,10 +395,20 @@ Transparency for HEX colors (100% - непрозрачный)
 	</rule>
 
 	<!-- Bare ground -->
-	<rule cat="tms_terrain" e="way" k="natural" v="scree|shingle" zoom-min="10">
-		<area fill="#BFFFFFFF" />
-		<area src="patterns/p_scree.png" symbol-width="24" />
+	<rule cat="tms_terrain" e="way" k="natural" v="shingle|scree" zoom-min="10">
+		<rule e="any" k="*" v="*" zoom-max="15">
+			<area fill="#15747474" />
+		</rule>		
+		<rule e="any" k="*" v="scree" zoom-min="14" zoom-max="14"> <area src="patterns/p_curum.svg" symbol-width="16" /> </rule>
+		<rule e="any" k="*" v="scree" zoom-min="15" zoom-max="15"> <area src="patterns/p_curum.svg" symbol-width="32" /> </rule>
+		<rule e="any" k="*" v="scree" zoom-min="16"	zoom-max="17"> <area src="patterns/p_curum.svg" symbol-width="64" /> </rule>
+	
+		<rule e="any" k="*" v="shingle" zoom-min="14" zoom-max="14"> <area src="patterns/p_shingle_tms.svg" symbol-width="16" /> </rule>
+		<rule e="any" k="*" v="shingle" zoom-min="15" zoom-max="15"> <area src="patterns/p_shingle_tms.svg" symbol-width="24" /> </rule>
+		<rule e="any" k="*" v="shingle" zoom-min="16" zoom-max="16"> <area src="patterns/p_shingle_tms.svg" symbol-width="32" /> </rule>
+		<rule e="any" k="*" v="shingle" zoom-min="17" zoom-max="18"> <area src="patterns/p_shingle_tms.svg" symbol-width="38" /> </rule>
 	</rule>
+
 
 	<rule cat="tms_terrain" e="way" k="natural" v="glacier" zoom-min="9">
 		<area fill="#BFd0f8ff" />
@@ -437,29 +439,6 @@ Transparency for HEX colors (100% - непрозрачный)
 			<rule e="way" k="*" v="*" zoom-min="16" zoom-max="17"><area src="patterns/p_scrub8.svg" symbol-width="64" /></rule>
 			<rule e="way" k="*" v="*" zoom-min="18">			  <area src="patterns/p_scrub8.svg" symbol-width="72" /></rule>
 		</rule>
-		<!--  	Для нового паттерна точной копией с scrub7.png 75x75 но 128x128
-		<rule e="way" k="leaf_cycle|leaf_type" v="leafless|~"> 
-			<rule e="way" k="*" v="*" zoom-min="12"	zoom-max="13"> <area src="patterns/scrub7.svg"
-		symbol-width="16" /> </rule>
-			<rule e="way" k="*" v="*" zoom-min="14" zoom-max="15"> <area src="patterns/scrub7.svg"
-		symbol-width="26" /> </rule>
-			<rule e="way" k="*" v="*" zoom-min="16" zoom-max="17"> <area src="patterns/scrub7.svg"
-		symbol-width="30" /> </rule>
-			<rule e="way" k="*" v="*" zoom-min="18"				 > <area src="patterns/scrub7.svg" symbol-width="39" />
-		</rule>		
-		</rule>	 -->
-		<!--	Для старого паттерна с scrub7.png 75x75
- 		<rule e="way" k="leaf_cycle|leaf_type" v="leafless|~"> 
-			<rule e="way" k="*" v="*" zoom-min="12"	zoom-max="13"> <area src="patterns/scrub7.png"
-		symbol-width="28" /> </rule>
-			<rule e="way" k="*" v="*" zoom-min="14" zoom-max="15"> <area src="patterns/scrub7.png"
-		symbol-width="44" /> </rule>
-			<rule e="way" k="*" v="*" zoom-min="16" zoom-max="17"> <area src="patterns/scrub7.png"
-		symbol-width="52" /> </rule>
-			<rule e="way" k="*" v="*" zoom-min="18"				 > <area src="patterns/scrub7.png" symbol-width="66" />
-		</rule>		
-		</rule>	 
--->
 	</rule>
 
 	<rule cat="tms_terrain" e="way" k="natural" v="heath" closed="yes" zoom-min="13">
@@ -469,8 +448,9 @@ Transparency for HEX colors (100% - непрозрачный)
 		<rule e="way" k="*" v="*" zoom-min="17">			  <area src="patterns/heath.svg" symbol-width="32" /></rule>
 	</rule>
 
-	<rule cat="tms_terrain" e="way" k="natural" v="bare_rock|bedrock" zoom-min="13" closed="yes">
-		<area src="patterns/bare_rock-128.png" symbol-width="128" />
+	<rule cat="tms_terrain" e="way" k="natural" v="bare_rock|bedrock|rock" zoom-min="13" zoom-max="17" closed="yes">
+		<area src="patterns/bare_rock_64.png" symbol-width="64" />
+		<!-- bare_rock-lomaps-p.png    bare_rock-128.png-->
 		<caption cat="tms_landnames" k="name" position="above" font-style="bold_italic" font-family="sans_serif" font-size="10" 
 		fill="#383838" stroke="#ffffff" stroke-width="2.4" text-wrap-width="140"/>
 
@@ -674,7 +654,7 @@ Transparency for HEX colors (100% - непрозрачный)
 			<line stroke="#80606060" stroke-width="0.2" />
 		</rule>
 		<rule e="way" k="*" v="*" zoom-min="14">
-			<line src="patterns/bare_rock-128.png" stroke-width="1.9" />
+			<!-- <line src="patterns/bare_rock_64.png" stroke-width="1.9" /> -->
 			<line stroke="#40606060" stroke-width="1.6" scale="all" stroke-dasharray="0.1,0.3"
 				stroke-linecap="butt" />
 			<pathText cat="tms_landnames" k="name" font-style="bold_italic" font-family="serif"
@@ -3095,7 +3075,7 @@ Transparency for HEX colors (100% - непрозрачный)
 			font-style="bold" font-size="9" fill="#000000" stroke="#ffffff" stroke-width="1.5" />
 	</rule>
 
-	<rule cat="tms_tour" e="any" k="natural" v="nat_stone|stone|rock" zoom-min="14">
+	<rule cat="tms_tour" e="any" k="natural" v="stone|nat_stone" zoom-min="14">
 		<symbol id="s_stone" priority="64" display="always" src="symbols/s_stone.svg"
 			symbol-width="16" />
 		<caption cat="tms_landnames" k="name" symbol-id="s_stone" position="above"
