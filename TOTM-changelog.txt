@@ -371,3 +371,8 @@ Name у большинства building c dy="-16" 🡶 до dy="-1.8"
 Разделил rock|stone|bare_rock|bedrock
 28/12/2026
 Разделил shingle|scree + новые заливки к ним, заменил bare_rock
+29/12/2026
+Изменялись suburb|neighbourhood|quarter; cemetery|grave_yard; заливка brownfield; приоритеты островов, бухт 
+для бухт - отдельное правило
+для теста - переключатель "Вкл обводку леса", насколько замедляется отрисовка
+
